@@ -1,6 +1,7 @@
 ﻿{
   "name": "Esentepe 1. Etap 2. Kısım",
   "short_name": "Etap 2",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,12 +11,14 @@
     {
       "src": "/assets/sivas-belediyesi-logo.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/assets/sivas-belediyesi-logo.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
