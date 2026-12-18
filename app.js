@@ -28876,7 +28876,7 @@ function renderSettlementEligibility(eligibility) {
     </div>`;
   }
 
-  settlementEligibilityPanel.innerHTML = `<div class="panel-heading">
+  if (settlementEligibilityPanel) settlementEligibilityPanel.innerHTML = `<div class="panel-heading">
     <div><div class="panel-eyebrow">İŞTİRAK VE E KODU ARAMA</div><h3>İştirak ve hak sahibi sorgulama</h3></div>
   </div>
   <p class="settlement-rule-summary">Liste varsayılan olarak kapalıdır. İştirak numarası olanları veya olmayanları seçin, E koduna göre arayın ve listeden seçtiğiniz kaydın hak sahiplerini görüntüleyin.</p>
@@ -28941,14 +28941,14 @@ function renderCashOnlyPage(eligibility) {
   const cashOnlyUnits = eligibility.units.filter((unit) => !unit.canChooseHousing);
   const definiteCashUnits = cashOnlyUnits.filter((unit) => !unit.buildingCode.startsWith("E"));
   const definiteCashOwnerIds = new Set(definiteCashUnits.flatMap((unit) => unit.members.map((member) => member.owner.id)));
-  cashOnlySummary.innerHTML = `<div class="cash-only-metric"><span>Kesin nakit uzlaşması gereken hak sahibi</span><strong>${definiteCashOwnerIds.size}</strong></div>`;
+  if (cashOnlySummary) cashOnlySummary.innerHTML = `<div class="cash-only-metric"><span>Kesin nakit uzlaşması gereken hak sahibi</span><strong>${definiteCashOwnerIds.size}</strong></div>`;
 
   if (!cashOnlyUnits.length) {
-    cashOnlyList.innerHTML = '<div class="cash-only-empty">Mevcut hesaplama değerleriyle nakit uzlaşması zorunlu hak sahibi bulunmuyor.</div>';
+    if (cashOnlyList) cashOnlyList.innerHTML = '<div class="cash-only-empty">Mevcut hesaplama değerleriyle nakit uzlaşması zorunlu hak sahibi bulunmuyor.</div>';
     return;
   }
 
-  cashOnlyList.innerHTML = cashOnlyUnits.map((unit) => {
+  if (cashOnlyList) cashOnlyList.innerHTML = cashOnlyUnits.map((unit) => {
     const membersByOwner = new Map();
     unit.members.forEach((member) => {
       const current = membersByOwner.get(member.owner.id) || { owner: member.owner, landArea: 0 };
@@ -29008,7 +29008,7 @@ function renderManualHousingResults() {
   </div>`;
 
   if (!allocation.allocations.length) {
-    manualHousingResults.innerHTML = `${header}<div class="manual-calculator-warning"><strong>Nakit uzlaşma</strong><p>Hesaplanan ${formatArea(landRight)} m² brüt hak, 33,5 m² altındadır; konut tercihi yapılamaz.</p></div>`;
+    if (manualHousingResults) manualHousingResults.innerHTML = `${header}<div class="manual-calculator-warning"><strong>Nakit uzlaşma</strong><p>Hesaplanan ${formatArea(landRight)} m² brüt hak, 33,5 m² altındadır; konut tercihi yapılamaz.</p></div>`;
     if (manualHousingResults) manualHousingResults.hidden = false;
     return;
   }
@@ -29032,7 +29032,7 @@ function renderManualHousingResults() {
     <div><span>Ara toplam</span><strong>${formatArea(item.count * item.area)} m²</strong></div>
   </article>`).join("");
 
-  manualHousingResults.innerHTML = `${header}<div class="manual-allocation-summary"><strong>Uygulanacak konut sıralaması</strong><p>${allocationDescription}</p><p>Toplam konut alanı: ${formatArea(totalHousingArea)} m². ${financialSummary}</p>${remainingSummary}</div><div class="manual-housing-options">${allocationsMarkup}</div>`;
+  if (manualHousingResults) manualHousingResults.innerHTML = `${header}<div class="manual-allocation-summary"><strong>Uygulanacak konut sıralaması</strong><p>${allocationDescription}</p><p>Toplam konut alanı: ${formatArea(totalHousingArea)} m². ${financialSummary}</p>${remainingSummary}</div><div class="manual-housing-options">${allocationsMarkup}</div>`;
   if (manualHousingResults) manualHousingResults.hidden = false;
 }
 
@@ -29342,7 +29342,7 @@ function getOwnerPreferenceSummaryBadges(owner, eligibility) {
 function renderPreferenceSearchResults(matches) {
   if (preferenceSearchResults) preferenceSearchResults.hidden = false;
   if (!matches.length) {
-    preferenceSearchResults.innerHTML = '<p class="search-result-message">Bu bilgilerle eşleşen hak sahibi bulunamadı.</p>';
+    if (preferenceSearchResults) preferenceSearchResults.innerHTML = '<p class="search-result-message">Bu bilgilerle eşleşen hak sahibi bulunamadı.</p>';
     return;
   }
 
@@ -29364,7 +29364,7 @@ function renderPreferenceSearchResults(matches) {
   const overflowMessage = sortedMatches.length > visibleMatches.length
     ? `<p class="search-result-message">${sortedMatches.length - visibleMatches.length} sonuç daha var; aramanızı daraltın.</p>`
     : "";
-  preferenceSearchResults.innerHTML = `<p class="search-result-message">${matches.length} hak sahibi bulundu. Tercih hesaplarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>${overflowMessage}`;
+  if (preferenceSearchResults) preferenceSearchResults.innerHTML = `<p class="search-result-message">${matches.length} hak sahibi bulundu. Tercih hesaplarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>${overflowMessage}`;
 }
 
 function getPreferenceSubject(preferenceId) {
@@ -29390,7 +29390,7 @@ function renderSelectedPreferenceOwner(owner) {
   const ownerRows = eligibility.interestRows.filter((row) => row.owner.id === owner.id);
   if (!ownerRows.length) {
     if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
-    selectedPreferenceOwner.innerHTML = '<p class="search-result-message">Bu hak sahibi için hesaplanabilir taşınmaz payı bulunamadı.</p>';
+    if (selectedPreferenceOwner) selectedPreferenceOwner.innerHTML = '<p class="search-result-message">Bu hak sahibi için hesaplanabilir taşınmaz payı bulunamadı.</p>';
     return;
   }
 
@@ -29440,7 +29440,7 @@ function renderSelectedPreferenceOwner(owner) {
       </div>`;
   const choiceCard = (subject) => renderPreferenceChoiceCard(subject, eligibility, analysis);
 
-  selectedPreferenceOwner.innerHTML = `<div class="selected-owner-header">
+  if (selectedPreferenceOwner) selectedPreferenceOwner.innerHTML = `<div class="selected-owner-header">
     <div><div class="panel-eyebrow">SEÇİLEN HAK SAHİBİ</div><h3>${escapeHTML(owner.firstName)} ${escapeHTML(owner.lastName)}</h3><p>TC kimlik numarası: ${maskedIdentity}</p>${renderPreferenceOwnerStatus(owner, eligibility, analysis)}</div>
     <button class="secondary-button clear-preference-owner" type="button">Seçimi kaldır</button>
   </div>
@@ -29733,7 +29733,7 @@ function renderPreferenceAdaResults(analysis) {
   const warning = unmappedRows
     ? `<p class="preference-results-note">${unmappedRows} pay için ada/toplam alan eşleşmesi bulunamadığından bu paylar oran hesabına katılmadı.</p>`
     : "";
-  preferenceAdaResults.innerHTML = rowsMarkup
+  if (preferenceAdaResults) preferenceAdaResults.innerHTML = rowsMarkup
     ? `<div class="entitlement-table-wrap"><table class="entitlement-table"><thead><tr><th>Ada</th><th>Tercih yapanların arsa payı</th><th>Ada toplam alanı</th><th>Tercih oranı</th></tr></thead><tbody>${rowsMarkup}</tbody></table></div>${warning}`
     : '<p class="preference-empty">Ada oranlarını görmek için önce bir tercih kaydedin.</p>';
 }
@@ -29783,7 +29783,7 @@ function renderPreferenceResults(eligibility = getSettlementEligibility()) {
       <small>${remaining} / ${total} konut kaldı · Tercih edilen: ${used}</small>
     </article>`;
   }).join("");
-  preferenceInventorySummary.innerHTML = `${balanceMarkup}
+  if (preferenceInventorySummary) preferenceInventorySummary.innerHTML = `${balanceMarkup}
     <section class="preference-inventory-stock panel" aria-label="Kalan konut yüzdeleri">
       <div class="panel-heading"><div><div class="panel-eyebrow">KALAN KONUT ORANI</div><h3>Tercih edilmemiş konutlar</h3></div></div>
       <div class="preference-inventory-stock-grid">${inventoryMarkup}</div>
@@ -29817,7 +29817,7 @@ function renderPreferenceResults(eligibility = getSettlementEligibility()) {
         <button class="secondary-button preference-remove-button" type="button" data-remove-preference="${escapeHTML(preference.id)}">Tercihi kaldır</button>
       </article>`;
     }).join("");
-  preferenceRecordsElement.innerHTML = recordMarkup || '<p class="preference-empty">Henüz tercih kaydedilmedi.</p>';
+  if (preferenceRecordsElement) preferenceRecordsElement.innerHTML = recordMarkup || '<p class="preference-empty">Henüz tercih kaydedilmedi.</p>';
   preferenceRecordCount.textContent = `${storedPreferences.length} tercih`;
 }
 
@@ -29832,7 +29832,7 @@ function renderEntitlementResults() {
   const selectedPreference = owners.find((owner) => owner.id === selectedPreferenceOwnerId);
   if (selectedPreference) renderSelectedPreferenceOwner(selectedPreference);
   if (!owners.length) {
-    rows.innerHTML = '<tr><td class="entitlement-empty" colspan="8">Hakedişleri hesaplamak için önce hak sahibi kaydı ekleyin.</td></tr>';
+    if (rows) rows.innerHTML = '<tr><td class="entitlement-empty" colspan="8">Hakedişleri hesaplamak için önce hak sahibi kaydı ekleyin.</td></tr>';
     clearSelectedOwner();
     clearSelectedProperty();
     return;
@@ -29841,7 +29841,7 @@ function renderEntitlementResults() {
   const twoRoomArea = getPositiveNumber(calculationSettings.twoRoomArea) || Number(defaultCalculationSettings.twoRoomArea);
   const threeRoomArea = getPositiveNumber(calculationSettings.threeRoomArea) || Number(defaultCalculationSettings.threeRoomArea);
   const housingUnitPrice = getPositiveNumber(calculationSettings.housingUnitPrice);
-  rows.innerHTML = eligibility.interestRows.map((row) => {
+  if (rows) rows.innerHTML = eligibility.interestRows.map((row) => {
     const { owner, interest, landArea, landRight, buildingCode, participationNumber, key } = row;
     const unit = eligibility.byInterestKey.get(key);
     const isPrimaryGroupRow = unit.primaryInterestKey === key;
@@ -29895,7 +29895,7 @@ function renderEntitlementResults() {
 function renderOwnerSearchResults(matches) {
   if (ownerSearchResults) ownerSearchResults.hidden = false;
   if (!matches.length) {
-    ownerSearchResults.innerHTML = '<p class="search-result-message">Bu isimle eşleşen hak sahibi bulunamadı.</p>';
+    if (ownerSearchResults) ownerSearchResults.innerHTML = '<p class="search-result-message">Bu isimle eşleşen hak sahibi bulunamadı.</p>';
     return;
   }
 
@@ -29919,7 +29919,7 @@ function renderOwnerSearchResults(matches) {
   const overflowMessage = sortedMatches.length > visibleMatches.length
     ? `<p class="search-result-message">${sortedMatches.length - visibleMatches.length} sonuç daha var; aramanızı daraltın.</p>`
     : "";
-  ownerSearchResults.innerHTML = `<p class="search-result-message">${matches.length} hak sahibi bulundu. Detaylarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>${overflowMessage}`;
+  if (ownerSearchResults) ownerSearchResults.innerHTML = `<p class="search-result-message">${matches.length} hak sahibi bulundu. Detaylarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>${overflowMessage}`;
 }
 
 function renderSelectedOwner(owner) {
@@ -29976,7 +29976,7 @@ function renderSelectedOwner(owner) {
   const buildingCodes = [...new Set(getOwnerInterests(owner).map((interest) => String(interest.buildingCode || "").trim()).filter(Boolean))];
   const participationWarningMarkup = renderAcodeParticipationWarning(owner);
 
-  selectedOwnerDetail.innerHTML = `<div class="selected-owner-header">
+  if (selectedOwnerDetail) selectedOwnerDetail.innerHTML = `<div class="selected-owner-header">
     <div><div class="panel-eyebrow">SEÇİLEN HAK SAHİBİ</div><h3>${escapeHTML(owner.firstName)} ${escapeHTML(owner.lastName)}</h3>${owner.fatherName ? `<p>Baba adı: ${escapeHTML(owner.fatherName)}</p>` : ""}</div>
     <button class="secondary-button clear-owner-selection" type="button">Seçimi kaldır</button>
   </div>
@@ -29999,7 +29999,7 @@ function renderSelectedOwner(owner) {
 function renderPropertySearchResults(matches) {
   if (propertySearchResults) propertySearchResults.hidden = false;
   if (!matches.length) {
-    propertySearchResults.innerHTML = '<p class="search-result-message">Bu kodla eşleşen E taşınmazı bulunamadı.</p>';
+    if (propertySearchResults) propertySearchResults.innerHTML = '<p class="search-result-message">Bu kodla eşleşen E taşınmazı bulunamadı.</p>';
     return;
   }
 
@@ -30013,7 +30013,7 @@ function renderPropertySearchResults(matches) {
     </button>`;
   }).join("");
 
-  propertySearchResults.innerHTML = `<p class="search-result-message">${matches.length} E kodlu taşınmaz bulundu. Detaylarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>`;
+  if (propertySearchResults) propertySearchResults.innerHTML = `<p class="search-result-message">${matches.length} E kodlu taşınmaz bulundu. Detaylarını görmek için birini seçin.</p><div class="owner-search-result-list">${resultsMarkup}</div>`;
 }
 
 function renderSelectedProperty(buildingCode) {
@@ -30063,7 +30063,7 @@ function renderSelectedProperty(buildingCode) {
     </tr>`;
   }).join("");
 
-  selectedPropertyDetail.innerHTML = `<div class="selected-property-header">
+  if (selectedPropertyDetail) selectedPropertyDetail.innerHTML = `<div class="selected-property-header">
     <div><div class="panel-eyebrow">E KODLU TAŞINMAZ · UZLAŞMA ÖZETİ</div><h3>${escapeHTML(buildingCode)} taşınmazı</h3></div>
     <button class="secondary-button clear-property-selection" type="button">Seçimi kaldır</button>
   </div>
@@ -30688,11 +30688,11 @@ function renderMissingTcPanel() {
   countEl.textContent = `${missingOwners.length} kişi`;
 
   if (!missingOwners.length) {
-    listEl.innerHTML = '<p class="search-result-message">TC kimlik numarası eksik hak sahibi bulunmuyor.</p>';
+    if (listEl) listEl.innerHTML = '<p class="search-result-message">TC kimlik numarası eksik hak sahibi bulunmuyor.</p>';
     return;
   }
 
-  listEl.innerHTML = missingOwners.slice(0, 30).map((o) => {
+  if (listEl) listEl.innerHTML = missingOwners.slice(0, 30).map((o) => {
     const fullName = `${o.firstName || ""} ${o.lastName || ""}`.trim() || "İsimsiz hak sahibi";
     const codeInfo = o.buildingCode ? ` · ${escapeHTML(o.buildingCode)}` : "";
     const currentTc = String(o.identityNumber || "").replace(/\D/g, "");
@@ -30818,7 +30818,7 @@ return `<article class="owner-card panel">
 function createHoldingRow(interest) {
   const row = document.createElement("div");
   row.className = "holding-row";
-  row.innerHTML = `<label class="form-field"><span>Taşınmaz kodu</span><input name="holdingBuildingCode" maxlength="80" value="${escapeHTML(interest.buildingCode || "")}"></label>
+  if (row) row.innerHTML = `<label class="form-field"><span>Taşınmaz kodu</span><input name="holdingBuildingCode" maxlength="80" value="${escapeHTML(interest.buildingCode || "")}"></label>
     <label class="form-field"><span>Tapu arsa payı (m²)</span><input name="holdingLandArea" type="number" min="0.01" step="0.01" required value="${escapeHTML(interest.landArea || "")}"></label>
     <label class="form-field"><span>İştirak numarası (isteğe bağlı)</span><input name="holdingParticipationNumber" type="number" min="1" step="1" value="${escapeHTML(normalizeParticipationNumber(interest.participationNumber))}"></label>
     <label class="form-field"><span>İnşaat alanı (m², bilgi amaçlı)</span><input name="holdingConstructionArea" type="number" min="0" step="0.01" value="${escapeHTML(interest.constructionArea || "")}"></label>
@@ -30830,7 +30830,7 @@ function createHoldingRow(interest) {
 function createHeirRow(heir) {
   const row = document.createElement("div");
   row.className = "heir-row";
-  row.innerHTML = `<label class="form-field"><span>Adı</span><input name="heirFirstName" required maxlength="60" value="${escapeHTML(heir.firstName || "")}"></label>
+  if (row) row.innerHTML = `<label class="form-field"><span>Adı</span><input name="heirFirstName" required maxlength="60" value="${escapeHTML(heir.firstName || "")}"></label>
     <label class="form-field"><span>Soyadı</span><input name="heirLastName" required maxlength="60" value="${escapeHTML(heir.lastName || "")}"></label>
     <label class="form-field"><span>TC kimlik numarası</span><input name="heirIdentityNumber" inputmode="numeric" pattern="[0-9]{11}" minlength="11" maxlength="11" required value="${escapeHTML(heir.identityNumber || "")}"></label>
     <label class="form-field"><span>Pay (m², isteğe bağlı)</span><input name="heirLandArea" type="number" min="0" step="0.01" value="${escapeHTML(heir.landArea || "")}"></label>
@@ -30841,7 +30841,7 @@ function createHeirRow(heir) {
 function createParcelRow(parcel) {
   const row = document.createElement("div");
   row.className = "parcel-row";
-  row.innerHTML = `<label class="form-field"><span>Ada</span><input name="parcelAda" maxlength="30" value="${escapeHTML(parcel.ada || "")}"></label>
+  if (row) row.innerHTML = `<label class="form-field"><span>Ada</span><input name="parcelAda" maxlength="30" value="${escapeHTML(parcel.ada || "")}"></label>
     <label class="form-field"><span>Parsel</span><input name="parcelNumber" maxlength="30" value="${escapeHTML(parcel.parcel || "")}"></label>
     <label class="form-field"><span>Toplam ada alanı (m²)</span><input name="parcelTotalArea" type="number" min="0" step="0.01" value="${escapeHTML(parcel.totalArea || "")}"></label>
     <button class="remove-parcel-button" type="button" aria-label="Taşınmaz bilgisini kaldır">×</button>`;
@@ -30936,7 +30936,7 @@ preferenceSearchForm?.addEventListener("submit", (event) => {
   const normalizedQuery = normalizeSearchText(query);
   const identityQuery = query.replace(/\D/g, "");
   if (normalizedQuery.length < 2 && identityQuery.length < 2) {
-    preferenceSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf veya rakam girin.</p>';
+    if (preferenceSearchResults) preferenceSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf veya rakam girin.</p>';
     if (preferenceSearchResults) preferenceSearchResults.hidden = false;
     return;
   }
@@ -30970,7 +30970,7 @@ preferenceSearchResults?.addEventListener("click", (event) => {
     renderSelectedPreferenceOwner(owner);
   } catch (err) {
     console.error("renderSelectedPreferenceOwner hatası:", err);
-    selectedPreferenceOwner.innerHTML = `<p class="search-result-message">Seçim yüklenirken hata oluştu: ${escapeHTML(err?.message || String(err))}</p>`;
+    if (selectedPreferenceOwner) selectedPreferenceOwner.innerHTML = `<p class="search-result-message">Seçim yüklenirken hata oluştu: ${escapeHTML(err?.message || String(err))}</p>`;
   }
   if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
   selectedPreferenceOwner.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -31071,7 +31071,7 @@ ownerSearchForm?.addEventListener("submit", (event) => {
   if (propertySearchResults) propertySearchResults.hidden = true;
   const query = normalizeSearchText(ownerSearchInput.value);
   if (query.length < 2) {
-    ownerSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf girin.</p>';
+    if (ownerSearchResults) ownerSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf girin.</p>';
     if (ownerSearchResults) ownerSearchResults.hidden = false;
     return;
   }
@@ -31088,7 +31088,7 @@ propertySearchForm?.addEventListener("submit", (event) => {
   if (ownerSearchResults) ownerSearchResults.hidden = true;
   const query = propertySearchInput.value.trim().toLocaleUpperCase("tr-TR").replace(/\s+/g, "");
   if (query.length < 2) {
-    propertySearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki karakterli E kodu girin.</p>';
+    if (propertySearchResults) propertySearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki karakterli E kodu girin.</p>';
     if (propertySearchResults) propertySearchResults.hidden = false;
     return;
   }
@@ -31432,12 +31432,12 @@ function renderHeirsListing() {
   const totalCount = document.querySelector("#totalHeirsCount");
 
   if (allHeirs.length === 0) {
-    tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">Kayıtlı mirasçı bulunamadı.</td></tr>';
+    if (tableBody) tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">Kayıtlı mirasçı bulunamadı.</td></tr>';
     totalCount.textContent = "0";
     return;
   }
 
-  tableBody.innerHTML = allHeirs.map((heir) => {
+  if (tableBody) tableBody.innerHTML = allHeirs.map((heir) => {
     const fullName = `${heir.firstName} ${heir.lastName}`.trim();
     // TC Kimlik No: Heir'den elde edilecekse göster, yoksa owner'dan alın
     const tcNumber = (heir.identityNumber || owner.identityNumber)
@@ -31683,7 +31683,7 @@ btn.type = "button";
 btn.className = "nav-link";
 btn.setAttribute("data-view", "tc-assignment");
 btn.setAttribute("data-staff-only", "true");
-btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 10h3m-3 4h5m4.5-4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-2.5 5.5a3 3 0 0 1 5 0"/></svg><span>TC tan?mlama</span>';
+if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 10h3m-3 4h5m4.5-4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-2.5 5.5a3 3 0 0 1 5 0"/></svg><span>TC tan?mlama</span>';
 if (ownersBtn && ownersBtn.parentNode === nav) {
   ownersBtn.insertAdjacentElement("afterend", btn);
 } else {
@@ -31728,10 +31728,10 @@ function ensureTcAssignmentPanelRendered() {
   const list = typeof owners !== "undefined" && Array.isArray(owners) ? owners : [];
   const missing = list.filter((o) => !String((o && (o.identityNumber || o.tc || o.tcNo || "")) || "").replace(/\D/g, ""));
   if (!missing.length) {
-    box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">TC numaras? eksik hak sahibi bulunamad? (toplam kay?t: ' + list.length + ').</div>';
+    if (box) box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">TC numaras? eksik hak sahibi bulunamad? (toplam kay?t: ' + list.length + ').</div>';
     return;
   }
-  box.innerHTML = missing.slice(0, 50).map((o, idx) => {
+  if (box) box.innerHTML = missing.slice(0, 50).map((o, idx) => {
     const idVal = String(o.id ?? idx);
     const nameVal = String(o.fullName || [o.firstName, o.lastName].filter(Boolean).join(" ") || ("Kay?t #" + (idx + 1)));
     return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;">'
@@ -31887,7 +31887,7 @@ if (!window.__loginRoleButtonsFixBound) {
         </div>
       </div>`).join("");
 
-    host.innerHTML = `
+    if (host) host.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
         <button id="codexOwnerToggleBtn" type="button"
           style="padding:8px 14px;border:1px solid #15803d;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:600;cursor:pointer;">
