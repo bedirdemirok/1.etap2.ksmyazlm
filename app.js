@@ -29877,7 +29877,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  (typeof rows !== "undefined" && rows ? rows.querySelectorAll("tr[data-owner-id]").forEach((row) : []) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
@@ -31923,7 +31923,7 @@ if (!window.__loginRoleButtonsFixBound) {
       if (focusInput) setTimeout(() => input.focus(), 30);
     }
 
-    host.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
+    (typeof host !== "undefined" && host ? host.querySelectorAll("[data-owner-trigger='1']").forEach((card) : []) => {
       card.addEventListener("click", () => {
         const ownerName = card.querySelector("div")?.textContent?.trim() || "";
         renderOwnerDirectory(ownerName, true, true);
