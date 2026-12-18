@@ -29824,7 +29824,7 @@ function renderPreferenceResults(eligibility = getSettlementEligibility()) {
 function renderEntitlementResults() {
   const rows = document.querySelector("#entitlementRows");
   const eligibility = getSettlementEligibility();
-  document.querySelector("#entitlementCount").textContent = `${owners.length} kişi · ${eligibility.interestRows.length} pay`;
+  { const _el = document.querySelector("#entitlementCount"); if (_el) _el.textContent = `${owners.length} kişi · ${eligibility.interestRows.length} pay`; }
   renderSettlementEligibility(eligibility);
   renderCashOnlyPage(eligibility);
   renderManualHousingResults();
@@ -30742,7 +30742,7 @@ if (!window.__missingTcSaveBound) {
 
 function renderOwners() {
   renderMissingTcPanel();
-document.querySelector("#ownerCount").textContent = `${owners.length} kayıt`;
+{ const _el = document.querySelector("#ownerCount"); if (_el) _el.textContent = `${owners.length} kayıt`; }
 updateOwnerDirectorySearchUI();
 
 const visibleOwners = selectedDirectoryOwnerId
@@ -30854,7 +30854,7 @@ function openOwnerForm(owner) {
   heirList.replaceChildren();
   parcelList.replaceChildren();
   ownerForm.elements.ownerId.value = owner ? owner.id : "";
-  document.querySelector("#ownerFormTitle").textContent = owner ? "Hak sahibi bilgilerini güncelle" : "Yeni hak sahibi";
+  { const _el = document.querySelector("#ownerFormTitle"); if (_el) _el.textContent = owner ? "Hak sahibi bilgilerini güncelle" : "Yeni hak sahibi"; }
   if (owner) {
     ownerForm.elements.firstName.value = owner.firstName;
     ownerForm.elements.lastName.value = owner.lastName;
