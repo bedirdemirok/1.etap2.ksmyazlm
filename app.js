@@ -28030,7 +28030,7 @@ function showView(name) {
   allViews.forEach((item) => {
     const isMatch = item === target;
     item.classList.toggle("active", isMatch);
-    item.hidden = !isMatch;
+    if (item) item.hidden = !isMatch;
     item.style.display = isMatch ? "block" : "none";
   });
 
@@ -28051,7 +28051,7 @@ function showView(name) {
   if (name === "owners") {
     const heirsListingPanel = document.querySelector("#heirsListingPanel");
     if (heirsListingPanel) {
-      heirsListingPanel.hidden = false;
+      if (heirsListingPanel) heirsListingPanel.hidden = false;
       if (typeof renderHeirsListing === "function") renderHeirsListing();
     }
   }
@@ -28060,7 +28060,7 @@ function showView(name) {
 function showLoginFeedback(role, message) {
   const feedback = role === "staff" ? staffLoginFeedback : ownerLoginFeedback;
   feedback.textContent = message;
-  feedback.hidden = !message;
+  if (feedback) feedback.hidden = !message;
 }
 
 function showLoginForm(role) {
@@ -28153,10 +28153,10 @@ function clearPreferenceSearchState() {
   renderedPreferenceSubjects = new Map();
   preferenceSearchForm.reset();
   preferenceSearchResults.replaceChildren();
-  preferenceSearchResults.hidden = true;
+  if (preferenceSearchResults) preferenceSearchResults.hidden = true;
   selectedPreferenceOwner.replaceChildren();
-  selectedPreferenceOwner.hidden = true;
-  preferenceFeedback.hidden = true;
+  if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = true;
+  if (preferenceFeedback) preferenceFeedback.hidden = true;
 }
 
 showStaffLoginButton?.addEventListener("click", () => showLoginForm("staff"));
@@ -28170,14 +28170,14 @@ function applyDemoSession(session) {
 
   const ls = document.getElementById("loginScreen") || (typeof loginGate !== "undefined" ? loginGate : null);
   if (ls) {
-    ls.hidden = true;
+    if (ls) ls.hidden = true;
     ls.setAttribute("hidden", "");
     ls.style.display = "none";
   }
 
   document.querySelectorAll("aside, nav, header, .sidebar, .app-sidebar, .topbar, .app-header, .shell, .app-shell, .layout, .main-content").forEach((el) => {
     if (el.id === "loginScreen") return;
-    el.hidden = false;
+    if (el) el.hidden = false;
     el.removeAttribute("hidden");
     if (getComputedStyle(el).display === "none") {
       el.style.display = el.tagName === "ASIDE" || el.classList.contains("sidebar") ? "flex" : "block";
@@ -28190,12 +28190,12 @@ function applyDemoSession(session) {
 
   if (typeof navButtons !== "undefined" && navButtons) {
     navButtons.forEach((button) => {
-      button.hidden = allowedViews.size > 0 ? !allowedViews.has(button.dataset.view) : false;
+      if (button) button.hidden = allowedViews.size > 0 ? !allowedViews.has(button.dataset.view) : false;
       button.style.display = button.hidden ? "none" : "";
     });
   }
   document.querySelectorAll("[data-navigate]").forEach((button) => {
-    button.hidden = allowedViews.size > 0 ? !allowedViews.has(button.dataset.navigate) : false;
+    if (button) button.hidden = allowedViews.size > 0 ? !allowedViews.has(button.dataset.navigate) : false;
     button.style.display = button.hidden ? "none" : "";
   });
 
@@ -28313,7 +28313,7 @@ logoutButton?.addEventListener("click", () => {
   if (typeof appShell !== "undefined" && appShell) appShell.hidden = true;
   const ls = document.getElementById("loginScreen") || (typeof loginGate !== "undefined" ? loginGate : null);
   if (ls) {
-    ls.hidden = false;
+    if (ls) ls.hidden = false;
     ls.removeAttribute("hidden");
     ls.style.display = "flex";
   }
@@ -28384,7 +28384,7 @@ function removeProjectImage(id) {
 function showProjectGalleryFeedback(message, isError = false) {
   projectGalleryFeedback.textContent = message;
   projectGalleryFeedback.classList.toggle("error", isError);
-  projectGalleryFeedback.hidden = !message;
+  if (projectGalleryFeedback) projectGalleryFeedback.hidden = !message;
 }
 
 function isStaffGalleryAllowed() {
@@ -28402,7 +28402,7 @@ function updateProjectGalleryPermissions() { if (typeof projectImageInput === "u
   const actions = document.querySelector(".project-gallery-actions");
   const note = document.querySelector(".project-gallery-note");
   if (uploadLabel) {
-    uploadLabel.hidden = !canManage;
+    if (uploadLabel) uploadLabel.hidden = !canManage;
     uploadLabel.style.display = canManage ? "" : "none";
   }
   if (actions) actions.hidden = !canManage;
@@ -28413,7 +28413,7 @@ function updateProjectGalleryPermissions() { if (typeof projectImageInput === "u
       : "Proje görselleri yalnızca yetkili personel tarafından yüklenebilir.";
   }
   document.querySelectorAll(".project-image-remove").forEach((btn) => {
-    btn.hidden = !canManage;
+    if (btn) btn.hidden = !canManage;
   });
 }
 
@@ -28429,7 +28429,7 @@ function _unused_updateProjectGalleryPermissions() {
       : "Proje görselleri yalnızca yetkili personel tarafından yüklenebilir.";
   }
   document.querySelectorAll(".project-image-remove").forEach((btn) => {
-    btn.hidden = !canManage;
+    if (btn) btn.hidden = !canManage;
   });
 }
 
@@ -28690,7 +28690,7 @@ function normalizeSearchText(value) {
 function showCalculationFeedback(message, isError) {
   calculationFeedback.textContent = message;
   calculationFeedback.classList.toggle("error", Boolean(isError));
-  calculationFeedback.hidden = false;
+  if (calculationFeedback) calculationFeedback.hidden = false;
 }
 
 function loadCalculationSettings() {
@@ -28994,7 +28994,7 @@ function renderCashOnlyPage(eligibility) {
 function renderManualHousingResults() {
   const landArea = getPositiveNumber(manualHousingAreaInput.value);
   if (!landArea) {
-    manualHousingResults.hidden = true;
+    if (manualHousingResults) manualHousingResults.hidden = true;
     manualHousingResults.replaceChildren();
     return;
   }
@@ -29009,7 +29009,7 @@ function renderManualHousingResults() {
 
   if (!allocation.allocations.length) {
     manualHousingResults.innerHTML = `${header}<div class="manual-calculator-warning"><strong>Nakit uzlaşma</strong><p>Hesaplanan ${formatArea(landRight)} m² brüt hak, 33,5 m² altındadır; konut tercihi yapılamaz.</p></div>`;
-    manualHousingResults.hidden = false;
+    if (manualHousingResults) manualHousingResults.hidden = false;
     return;
   }
 
@@ -29033,7 +29033,7 @@ function renderManualHousingResults() {
   </article>`).join("");
 
   manualHousingResults.innerHTML = `${header}<div class="manual-allocation-summary"><strong>Uygulanacak konut sıralaması</strong><p>${allocationDescription}</p><p>Toplam konut alanı: ${formatArea(totalHousingArea)} m². ${financialSummary}</p>${remainingSummary}</div><div class="manual-housing-options">${allocationsMarkup}</div>`;
-  manualHousingResults.hidden = false;
+  if (manualHousingResults) manualHousingResults.hidden = false;
 }
 
 function getPreferenceGroupDefinitions(eligibility) {
@@ -29340,7 +29340,7 @@ function getOwnerPreferenceSummaryBadges(owner, eligibility) {
 }
 
 function renderPreferenceSearchResults(matches) {
-  preferenceSearchResults.hidden = false;
+  if (preferenceSearchResults) preferenceSearchResults.hidden = false;
   if (!matches.length) {
     preferenceSearchResults.innerHTML = '<p class="search-result-message">Bu bilgilerle eşleşen hak sahibi bulunamadı.</p>';
     return;
@@ -29389,7 +29389,7 @@ function renderSelectedPreferenceOwner(owner) {
   const analysis = getPreferenceAnalysis(eligibility);
   const ownerRows = eligibility.interestRows.filter((row) => row.owner.id === owner.id);
   if (!ownerRows.length) {
-    selectedPreferenceOwner.hidden = false;
+    if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
     selectedPreferenceOwner.innerHTML = '<p class="search-result-message">Bu hak sahibi için hesaplanabilir taşınmaz payı bulunamadı.</p>';
     return;
   }
@@ -29449,13 +29449,13 @@ function renderSelectedPreferenceOwner(owner) {
   <h4>Tek başına tercih</h4>
   <div class="preference-choice-list">${individualSubjects.map(choiceCard).join("")}</div>
   ${sharedSubjects.length ? `<h4>Ortaklarla birlikte tercih</h4><p class="preference-group-help">Aynı ada/parsel, bina kodu veya iştirak numarası üzerinden eşleşen hak sahiplerini ekleyerek toplam arsa payı üzerinden tercih yapın.</p><div class="preference-choice-list">${sharedSubjects.map(choiceCard).join("")}</div>` : ""}`;
-  selectedPreferenceOwner.hidden = false;
+  if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
 }
 
 function showPreferenceFeedback(message, isError) {
   preferenceFeedback.textContent = message;
   preferenceFeedback.classList.toggle("error", Boolean(isError));
-  preferenceFeedback.hidden = false;
+  if (preferenceFeedback) preferenceFeedback.hidden = false;
 }
 
 function loadPreferences() {
@@ -29893,7 +29893,7 @@ function renderEntitlementResults() {
 }
 
 function renderOwnerSearchResults(matches) {
-  ownerSearchResults.hidden = false;
+  if (ownerSearchResults) ownerSearchResults.hidden = false;
   if (!matches.length) {
     ownerSearchResults.innerHTML = '<p class="search-result-message">Bu isimle eşleşen hak sahibi bulunamadı.</p>';
     return;
@@ -29993,11 +29993,11 @@ function renderSelectedOwner(owner) {
   ${participationWarningMarkup}
   ${parcelsMarkup}
   ${holdingsMarkup}`;
-  selectedOwnerDetail.hidden = false;
+  if (selectedOwnerDetail) selectedOwnerDetail.hidden = false;
 }
 
 function renderPropertySearchResults(matches) {
-  propertySearchResults.hidden = false;
+  if (propertySearchResults) propertySearchResults.hidden = false;
   if (!matches.length) {
     propertySearchResults.innerHTML = '<p class="search-result-message">Bu kodla eşleşen E taşınmazı bulunamadı.</p>';
     return;
@@ -30076,26 +30076,26 @@ function renderSelectedProperty(buildingCode) {
   <div class="property-unanimity property-search-unanimity"><p><strong>Oybirliği şartı:</strong> Bu E taşınmazındaki tüm hak sahiplerinin uzlaşması gerekir. Bir kişi bile uzlaşmazsa yapı yıkılamaz ve uzlaşma gerçekleşmez. Tercihleri “Konut tercihi” sayfasından kaydedin.</p></div>
   <div class="selected-property-groups"><h4>Birleşik iştirak grupları</h4>${combinedGroups}</div>
   <div class="property-owner-table"><h4>Bu taşınmazdaki hak sahipleri ve uzlaşma koşulları</h4><div class="entitlement-table-wrap"><table class="entitlement-table property-owner-table-inner"><thead><tr><th>Hak sahibi</th><th>Tapu arsa payı</th><th>Arsa brüt hakkı</th><th>İştirak</th><th>Tercih uygunluğu</th></tr></thead><tbody>${ownerRows}</tbody></table></div></div>`;
-  selectedPropertyDetail.hidden = false;
+  if (selectedPropertyDetail) selectedPropertyDetail.hidden = false;
 }
 
 function clearSelectedOwner() {
   selectedOwnerId = null;
-  selectedOwnerDetail.hidden = true;
+  if (selectedOwnerDetail) selectedOwnerDetail.hidden = true;
   selectedOwnerDetail.replaceChildren();
   document.querySelectorAll(".selected-entitlement-row").forEach((row) => row.classList.remove("selected-entitlement-row"));
 }
 
 function clearSelectedProperty() {
   selectedBuildingCode = null;
-  selectedPropertyDetail.hidden = true;
+  if (selectedPropertyDetail) selectedPropertyDetail.hidden = true;
   selectedPropertyDetail.replaceChildren();
 }
 
 function showOwnerFeedback(message, isError) {
   ownerFeedback.textContent = message;
   ownerFeedback.classList.toggle("error", Boolean(isError));
-  ownerFeedback.hidden = false;
+  if (ownerFeedback) ownerFeedback.hidden = false;
 }
 
 function loadOwners() {
@@ -30235,7 +30235,7 @@ function showExcelImportBanner(message, isError = false, isSuccess = false) {
   excelImportTitle.textContent = isError ? "Excel hata" : isSuccess ? "Excel tamam" : "Excel içe aktarma";
   excelImportMessage.textContent = message;
   excelImportBanner.classList.toggle("error", isError);
-  excelImportBanner.hidden = false;
+  if (excelImportBanner) excelImportBanner.hidden = false;
 }
 
 function isStaffSessionActive() {
@@ -30253,7 +30253,7 @@ function updateStaffExcelPanelVisibility() {
   const statusEl = document.querySelector("#staffExcelStatusText");
   if (!panel) return;
   const active = isStaffSessionActive();
-  panel.hidden = !active;
+  if (panel) panel.hidden = !active;
   if (active && statusEl && typeof owners !== "undefined") {
     const excelCount = owners.filter((o) => o.source === "excel").length;
     statusEl.textContent = `Sistemde toplam ${owners.length} hak sahibi kaydı var (${excelCount} kayıt Excel kaynaklı).`;
@@ -30554,7 +30554,7 @@ if (q) {
 const matches = owners.filter((o) =>
   normalizeTurkishSearch(`${o.firstName || ""} ${o.lastName || ""}`).includes(q)
 ).slice(0, 12);
-resultsBox.hidden = false;
+if (resultsBox) resultsBox.hidden = false;
 resultsBox.replaceChildren();
 if (!matches.length) {
   const empty = document.createElement("span");
@@ -30612,7 +30612,7 @@ if (!matches.length) {
   });
 }
 } else {
-resultsBox.hidden = true;
+if (resultsBox) resultsBox.hidden = true;
 resultsBox.replaceChildren();
 }
 
@@ -30620,7 +30620,7 @@ const chosen = selectedDirectoryOwnerId
 ? owners.find((o) => o.id === selectedDirectoryOwnerId)
 : null;
 if (chosen) {
-selectedBar.hidden = false;
+if (selectedBar) selectedBar.hidden = false;
 const dirElig = typeof getSettlementEligibility === "function" ? getSettlementEligibility() : null;
 const selRowKeys = new Set(
   (dirElig?.interestRows || [])
@@ -30660,7 +30660,7 @@ if (!selPrefs.length) {
 selectedText.append(titleNode, statusPill);
 } else {
 selectedDirectoryOwnerId = null;
-selectedBar.hidden = true;
+if (selectedBar) selectedBar.hidden = true;
 selectedText.textContent = "";
 }
 }
@@ -30678,7 +30678,7 @@ function renderMissingTcPanel() {
   if (!panel || !listEl || !countEl) return;
 
   const isStaff = typeof activeSession !== "undefined" && activeSession?.role !== "owner";
-  panel.hidden = !isStaff;
+  if (panel) panel.hidden = !isStaff;
   if (!isStaff) return;
 
   const missingOwners = (Array.isArray(owners) ? owners : []).filter((o) => {
@@ -30871,14 +30871,14 @@ function openOwnerForm(owner) {
   const parcels = owner ? getOwnerParcels(owner) : [];
   if (parcels.length) parcels.forEach(createParcelRow);
   else createParcelRow({});
-  heirsSection.hidden = !deceasedInput.checked;
-  ownerFormPanel.hidden = false;
+  if (heirsSection) heirsSection.hidden = !deceasedInput.checked;
+  if (ownerFormPanel) ownerFormPanel.hidden = false;
   ownerFormPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   ownerForm.elements.firstName.focus();
 }
 
 function closeOwnerForm() {
-  ownerFormPanel.hidden = true;
+  if (ownerFormPanel) ownerFormPanel.hidden = true;
   ownerForm.reset();
   holdingList.replaceChildren();
   heirList.replaceChildren();
@@ -30886,7 +30886,7 @@ function closeOwnerForm() {
 }
 
 document.querySelector("#addOwnerButton")?.addEventListener("click", () => {
-  ownerFeedback.hidden = true;
+  if (ownerFeedback) ownerFeedback.hidden = true;
   openOwnerForm();
 });
 document.querySelector("#closeOwnerForm")?.addEventListener("click", closeOwnerForm);
@@ -30896,12 +30896,12 @@ document.querySelector("#addParcelButton")?.addEventListener("click", () => crea
 document.querySelector("#addHoldingButton")?.addEventListener("click", () => createHoldingRow({}));
 document.querySelector("#toggleCalculationSettings")?.addEventListener("click", (event) => {
   const isOpen = calculationSettingsPanel.hidden;
-  calculationSettingsPanel.hidden = !isOpen;
+  if (calculationSettingsPanel) calculationSettingsPanel.hidden = !isOpen;
   event.currentTarget.setAttribute("aria-expanded", String(isOpen));
   if (isOpen) calculationSettingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.querySelector("#cancelCalculationSettings")?.addEventListener("click", () => {
-  calculationSettingsPanel.hidden = true;
+  if (calculationSettingsPanel) calculationSettingsPanel.hidden = true;
   document.querySelector("#toggleCalculationSettings").setAttribute("aria-expanded", "false");
 });
 calculationSettingsForm?.addEventListener("submit", (event) => {
@@ -30937,7 +30937,7 @@ preferenceSearchForm?.addEventListener("submit", (event) => {
   const identityQuery = query.replace(/\D/g, "");
   if (normalizedQuery.length < 2 && identityQuery.length < 2) {
     preferenceSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf veya rakam girin.</p>';
-    preferenceSearchResults.hidden = false;
+    if (preferenceSearchResults) preferenceSearchResults.hidden = false;
     return;
   }
 
@@ -30964,15 +30964,15 @@ preferenceSearchResults?.addEventListener("click", (event) => {
   preferenceGroupSelections = new Map();
   preferenceGroupPickerOpen = new Set();
   if (preferenceFeedback) preferenceFeedback.hidden = true;
-  preferenceSearchResults.hidden = true;
-  selectedPreferenceOwner.hidden = false;
+  if (preferenceSearchResults) preferenceSearchResults.hidden = true;
+  if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
   try {
     renderSelectedPreferenceOwner(owner);
   } catch (err) {
     console.error("renderSelectedPreferenceOwner hatası:", err);
     selectedPreferenceOwner.innerHTML = `<p class="search-result-message">Seçim yüklenirken hata oluştu: ${escapeHTML(err?.message || String(err))}</p>`;
   }
-  selectedPreferenceOwner.hidden = false;
+  if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
   selectedPreferenceOwner.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 selectedPreferenceOwner?.addEventListener("click", (event) => {
@@ -31020,7 +31020,7 @@ selectedPreferenceOwner?.addEventListener("click", (event) => {
     const targetPref = storedPreferences.find((item) => item.id === cancelButton.dataset.cancelPreference);
     if (targetPref?.staffFinalized && activeSession?.role === "owner") {
       if (preferenceFeedback) {
-        preferenceFeedback.hidden = false;
+        if (preferenceFeedback) preferenceFeedback.hidden = false;
         preferenceFeedback.textContent = "Bu tercih personel tarafından kesinleştirilmiştir; hak sahibi iptal edemez.";
       }
       return;
@@ -31033,7 +31033,7 @@ selectedPreferenceOwner?.addEventListener("click", (event) => {
     const existingPref = storedPreferences.find((item) => item.id === saveButton.dataset.preferenceKey);
     if (existingPref?.staffFinalized && activeSession?.role === "owner") {
       if (preferenceFeedback) {
-        preferenceFeedback.hidden = false;
+        if (preferenceFeedback) preferenceFeedback.hidden = false;
         preferenceFeedback.textContent = "Bu tercih personel tarafından kesinleştirilmiştir; hak sahibi değiştiremez.";
       }
       return;
@@ -31055,7 +31055,7 @@ selectedPreferenceOwner?.addEventListener("click", (event) => {
     preferenceGroupSelections = new Map();
     preferenceGroupPickerOpen = new Set();
     renderedPreferenceSubjects = new Map();
-    selectedPreferenceOwner.hidden = true;
+    if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = true;
     selectedPreferenceOwner.replaceChildren();
   }
 });
@@ -31068,11 +31068,11 @@ ownerSearchForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   clearSelectedOwner();
   clearSelectedProperty();
-  propertySearchResults.hidden = true;
+  if (propertySearchResults) propertySearchResults.hidden = true;
   const query = normalizeSearchText(ownerSearchInput.value);
   if (query.length < 2) {
     ownerSearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki harf girin.</p>';
-    ownerSearchResults.hidden = false;
+    if (ownerSearchResults) ownerSearchResults.hidden = false;
     return;
   }
 
@@ -31085,11 +31085,11 @@ propertySearchForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   clearSelectedProperty();
   clearSelectedOwner();
-  ownerSearchResults.hidden = true;
+  if (ownerSearchResults) ownerSearchResults.hidden = true;
   const query = propertySearchInput.value.trim().toLocaleUpperCase("tr-TR").replace(/\s+/g, "");
   if (query.length < 2) {
     propertySearchResults.innerHTML = '<p class="search-result-message">Arama için en az iki karakterli E kodu girin.</p>';
-    propertySearchResults.hidden = false;
+    if (propertySearchResults) propertySearchResults.hidden = false;
     return;
   }
 
@@ -31107,8 +31107,8 @@ ownerSearchResults?.addEventListener("click", (event) => {
 
   selectedOwnerId = owner.id;
   clearSelectedProperty();
-  propertySearchResults.hidden = true;
-  ownerSearchResults.hidden = true;
+  if (propertySearchResults) propertySearchResults.hidden = true;
+  if (ownerSearchResults) ownerSearchResults.hidden = true;
   renderSelectedOwner(owner);
   document.querySelectorAll("#entitlementRows tr[data-owner-id]").forEach((row) => {
     row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
@@ -31121,8 +31121,8 @@ propertySearchResults?.addEventListener("click", (event) => {
 
   selectedBuildingCode = resultButton.dataset.buildingCode;
   clearSelectedOwner();
-  ownerSearchResults.hidden = true;
-  propertySearchResults.hidden = true;
+  if (ownerSearchResults) ownerSearchResults.hidden = true;
+  if (propertySearchResults) propertySearchResults.hidden = true;
   renderSelectedProperty(selectedBuildingCode);
   selectedPropertyDetail.scrollIntoView({ behavior: "smooth", block: "start" });
 });
@@ -31133,7 +31133,7 @@ selectedPropertyDetail?.addEventListener("click", (event) => {
   if (event.target.closest(".clear-property-selection")) clearSelectedProperty();
 });
 deceasedInput?.addEventListener("change", () => {
-  heirsSection.hidden = !deceasedInput.checked;
+  if (heirsSection) heirsSection.hidden = !deceasedInput.checked;
   if (deceasedInput.checked && !heirList.children.length) createHeirRow({});
 });
 
@@ -31202,7 +31202,7 @@ const searchInput = document.querySelector("#ownerDirectorySearchInput");
 const resultsBox = document.querySelector("#ownerDirectorySearchResults");
 if (searchInput) searchInput.value = "";
 if (resultsBox) {
-  resultsBox.hidden = true;
+  if (resultsBox) resultsBox.hidden = true;
   resultsBox.replaceChildren();
 }
 renderOwners();
@@ -31215,7 +31215,7 @@ renderOwners();
 });
 
 deceasedInput?.addEventListener("change", () => {
-heirsSection.hidden = !deceasedInput.checked;
+if (heirsSection) heirsSection.hidden = !deceasedInput.checked;
 if (deceasedInput.checked && !heirList.children.length) createHeirRow({});
 updateHeirAreaBalanceNote();
 });
@@ -31503,7 +31503,7 @@ function renderFloorPlanType(planType, items) {
 const canManage = isStaffGalleryAllowed();
 const label = document.querySelector(`label[for="${planType === "2+1" ? "floorPlanInput_2_1" : "floorPlanInput_3_1"}"]`);
 if (label) {
-label.hidden = !canManage;
+if (label) label.hidden = !canManage;
 label.style.display = canManage ? "inline-flex" : "none";
 }
 const list = document.querySelector(`.floor-plan-list[data-plan-list="${planType}"]`);
@@ -31616,7 +31616,7 @@ if (!window.__tcAssignmentNavClickBound) {
 
     document.querySelectorAll('.view').forEach((viewEl) => {
       const isTarget = viewEl.id === "view-tc-assignment";
-      viewEl.hidden = !isTarget;
+      if (viewEl) viewEl.hidden = !isTarget;
       viewEl.classList.toggle("active", isTarget);
     });
 
@@ -31635,7 +31635,7 @@ function syncTcAssignmentMenuAndView(openNow = false) {
   const tcView = document.querySelector('#view-tc-assignment');
   const isOwner = typeof activeSession !== "undefined" && activeSession?.role === "owner";
   if (tcBtn) {
-    tcBtn.hidden = Boolean(isOwner);
+    if (tcBtn) tcBtn.hidden = Boolean(isOwner);
     tcBtn.style.display = isOwner ? "none" : "";
   }
   if (openNow && !isOwner && tcView) {
@@ -31646,7 +31646,7 @@ function syncTcAssignmentMenuAndView(openNow = false) {
     });
     document.querySelectorAll('.view').forEach((v) => {
       const target = v.id === "view-tc-assignment";
-      v.hidden = !target;
+      if (v) v.hidden = !target;
       v.classList.toggle("active", target);
     });
     if (typeof renderMissingTcPanel === "function") {
@@ -31691,7 +31691,7 @@ if (ownersBtn && ownersBtn.parentNode === nav) {
 }
 }
 const isOwner = typeof activeSession !== "undefined" && activeSession?.role === "owner";
-btn.hidden = Boolean(isOwner);
+if (btn) btn.hidden = Boolean(isOwner);
 btn.style.display = isOwner ? "none" : "";
 }
 
@@ -31707,7 +31707,7 @@ document.querySelectorAll(".nav-link").forEach((el) => {
 });
 document.querySelectorAll(".view").forEach((v) => {
   const match = v.id === "view-tc-assignment";
-  v.hidden = !match;
+  if (v) v.hidden = !match;
   v.classList.toggle("active", match);
 });
 if (typeof renderMissingTcPanel === "function") renderMissingTcPanel();
@@ -31783,9 +31783,9 @@ if (!window.__loginRoleButtonsFixBound) {
 
     if (staffBtn && panel && staffForm) {
       setTimeout(() => {
-        panel.hidden = false;
+        if (panel) panel.hidden = false;
         panel.removeAttribute("hidden");
-        staffForm.hidden = false;
+        if (staffForm) staffForm.hidden = false;
         staffForm.removeAttribute("hidden");
         if (ownerForm) ownerForm.hidden = true;
         const firstInput = staffForm.querySelector("input");
@@ -31793,9 +31793,9 @@ if (!window.__loginRoleButtonsFixBound) {
       }, 0);
     } else if (ownerBtn && panel && ownerForm) {
       setTimeout(() => {
-        panel.hidden = false;
+        if (panel) panel.hidden = false;
         panel.removeAttribute("hidden");
-        ownerForm.hidden = false;
+        if (ownerForm) ownerForm.hidden = false;
         ownerForm.removeAttribute("hidden");
         if (staffForm) staffForm.hidden = true;
         const firstInput = ownerForm.querySelector("input");
@@ -31803,7 +31803,7 @@ if (!window.__loginRoleButtonsFixBound) {
       }, 0);
     } else if (backBtn && panel) {
       setTimeout(() => {
-        panel.hidden = true;
+        if (panel) panel.hidden = true;
         if (staffForm) staffForm.hidden = true;
         if (ownerForm) ownerForm.hidden = true;
       }, 0);
