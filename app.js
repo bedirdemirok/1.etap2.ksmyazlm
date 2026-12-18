@@ -28029,7 +28029,7 @@ function showView(name) {
 
   allViews.forEach((item) => {
     const isMatch = item === target;
-    item.classList.toggle("active", isMatch);
+    if (typeof item !== "undefined" && item && item.classList) item.classList.toggle("active", isMatch);
     if (item) item.hidden = !isMatch;
     item.style.display = isMatch ? "block" : "none";
   });
@@ -28037,14 +28037,14 @@ function showView(name) {
   if (typeof navButtons !== "undefined" && navButtons) {
     navButtons.forEach((button) => {
       const active = button.dataset.view === name;
-      button.classList.toggle("active", active);
+      if (typeof button !== "undefined" && button && button.classList) button.classList.toggle("active", active);
       if (active) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
   }
   if (typeof breadcrumbCurrent !== "undefined" && breadcrumbCurrent && typeof viewNames !== "undefined") {
     const resolvedKey = target.id && target.id.startsWith("view-") ? target.id.slice(5) : name;
-    breadcrumbCurrent.textContent = viewNames[resolvedKey] || viewNames[name] || "";
+    if (typeof breadcrumbCurrent !== "undefined" && breadcrumbCurrent) breadcrumbCurrent.textContent = viewNames[resolvedKey] || viewNames[name] || "";
   }
   try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) {}
 
@@ -28059,7 +28059,7 @@ function showView(name) {
 
 function showLoginFeedback(role, message) {
   const feedback = role === "staff" ? staffLoginFeedback : ownerLoginFeedback;
-  feedback.textContent = message;
+  if (typeof feedback !== "undefined" && feedback) feedback.textContent = message;
   if (feedback) feedback.hidden = !message;
 }
 
@@ -28200,10 +28200,10 @@ function applyDemoSession(session) {
   });
 
   if (typeof sidebarLabel !== "undefined" && sidebarLabel) {
-    sidebarLabel.textContent = session.role === "staff" ? "PERSONEL MEN?S?" : "HAK SAH?B? MEN?S?";
+    if (typeof sidebarLabel !== "undefined" && sidebarLabel) sidebarLabel.textContent = session.role === "staff" ? "PERSONEL MEN?S?" : "HAK SAH?B? MEN?S?";
   }
   if (typeof currentSessionLabel !== "undefined" && currentSessionLabel) {
-    currentSessionLabel.textContent = session.role === "staff" ? "Personel oturumu" : "Hak sahibi oturumu";
+    if (typeof currentSessionLabel !== "undefined" && currentSessionLabel) currentSessionLabel.textContent = session.role === "staff" ? "Personel oturumu" : "Hak sahibi oturumu";
   }
   if (typeof preferenceSearchInput !== "undefined" && preferenceSearchInput) {
     preferenceSearchInput.placeholder = session.role === "staff"
@@ -28215,13 +28215,13 @@ function applyDemoSession(session) {
     const owner = Array.isArray(owners) ? owners.find((candidate) => candidate.id === session.ownerId) : null;
     if (owner) {
       if (typeof overviewGreeting !== "undefined" && overviewGreeting) {
-        overviewGreeting.textContent = `${owner.firstName} ${owner.lastName || ""}`.trim();
+        if (typeof overviewGreeting !== "undefined" && overviewGreeting) overviewGreeting.textContent = `${owner.firstName} ${owner.lastName || ""}`.trim();
       }
       selectedPreferenceOwnerId = owner.id;
       if (typeof renderSelectedPreferenceOwner === "function") renderSelectedPreferenceOwner(owner);
     }
   } else if (typeof overviewGreeting !== "undefined" && overviewGreeting) {
-    overviewGreeting.textContent = "PERSONEL B?LG? PANEL?";
+    if (typeof overviewGreeting !== "undefined" && overviewGreeting) overviewGreeting.textContent = "PERSONEL B?LG? PANEL?";
   }
 
   try { if (typeof syncTcAssignmentMenuAndView === "function") syncTcAssignmentMenuAndView(); } catch (_) {}
@@ -28382,8 +28382,8 @@ function removeProjectImage(id) {
 }
 
 function showProjectGalleryFeedback(message, isError = false) {
-  projectGalleryFeedback.textContent = message;
-  projectGalleryFeedback.classList.toggle("error", isError);
+  if (typeof projectGalleryFeedback !== "undefined" && projectGalleryFeedback) projectGalleryFeedback.textContent = message;
+  if (typeof projectGalleryFeedback !== "undefined" && projectGalleryFeedback && projectGalleryFeedback.classList) projectGalleryFeedback.classList.toggle("error", isError);
   if (projectGalleryFeedback) projectGalleryFeedback.hidden = !message;
 }
 
@@ -28441,7 +28441,7 @@ function renderProjectGallery(images) {
   if (!images.length) {
     const emptyState = document.createElement("div");
     emptyState.className = "project-gallery-empty";
-    emptyState.textContent = isStaffGalleryAllowed() ? "Henüz proje görseli eklenmedi. Görselleri yükle düğmesini kullanabilirsiniz." : "Henüz proje görseli eklenmedi.";
+    if (typeof emptyState !== "undefined" && emptyState) emptyState.textContent = isStaffGalleryAllowed() ? "Henüz proje görseli eklenmedi. Görselleri yükle düğmesini kullanabilirsiniz." : "Henüz proje görseli eklenmedi.";
     projectGallery.append(emptyState);
     return;
   }
@@ -28460,14 +28460,14 @@ function renderProjectGallery(images) {
     footer.className = "project-image-footer";
     const name = document.createElement("span");
     name.className = "project-image-name";
-    name.textContent = image.name;
+    if (typeof name !== "undefined" && name) name.textContent = image.name;
     name.title = image.name;
     const removeButton = document.createElement("button");
     removeButton.className = "project-image-remove";
     removeButton.type = "button";
     removeButton.dataset.removeImage = image.id;
     removeButton.setAttribute("aria-label", `${image.name} görselini kaldır`);
-    removeButton.textContent = "Kaldır";
+    if (typeof removeButton !== "undefined" && removeButton) removeButton.textContent = "Kaldır";
     if (isStaffGalleryAllowed()) footer.append(name, removeButton); else footer.append(name);
     card.append(preview, footer);
     projectGallery.append(card);
@@ -28688,8 +28688,8 @@ function normalizeSearchText(value) {
 }
 
 function showCalculationFeedback(message, isError) {
-  calculationFeedback.textContent = message;
-  calculationFeedback.classList.toggle("error", Boolean(isError));
+  if (typeof calculationFeedback !== "undefined" && calculationFeedback) calculationFeedback.textContent = message;
+  if (typeof calculationFeedback !== "undefined" && calculationFeedback && calculationFeedback.classList) calculationFeedback.classList.toggle("error", Boolean(isError));
   if (calculationFeedback) calculationFeedback.hidden = false;
 }
 
@@ -29453,8 +29453,8 @@ function renderSelectedPreferenceOwner(owner) {
 }
 
 function showPreferenceFeedback(message, isError) {
-  preferenceFeedback.textContent = message;
-  preferenceFeedback.classList.toggle("error", Boolean(isError));
+  if (typeof preferenceFeedback !== "undefined" && preferenceFeedback) preferenceFeedback.textContent = message;
+  if (typeof preferenceFeedback !== "undefined" && preferenceFeedback && preferenceFeedback.classList) preferenceFeedback.classList.toggle("error", Boolean(isError));
   if (preferenceFeedback) preferenceFeedback.hidden = false;
 }
 
@@ -29818,7 +29818,7 @@ function renderPreferenceResults(eligibility = getSettlementEligibility()) {
       </article>`;
     }).join("");
   if (preferenceRecordsElement) preferenceRecordsElement.innerHTML = recordMarkup || '<p class="preference-empty">Henüz tercih kaydedilmedi.</p>';
-  preferenceRecordCount.textContent = `${storedPreferences.length} tercih`;
+  if (typeof preferenceRecordCount !== "undefined" && preferenceRecordCount) preferenceRecordCount.textContent = `${storedPreferences.length} tercih`;
 }
 
 function renderEntitlementResults() {
@@ -29878,7 +29878,7 @@ function renderEntitlementResults() {
   }).join("");
 
   rows.querySelectorAll("tr[data-owner-id]").forEach((row) => {
-    row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
+    if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
     const selectedOwner = owners.find((owner) => owner.id === selectedOwnerId);
@@ -30232,9 +30232,9 @@ function parseExcelRowToOwner(row, columnMap, rowIndex) {
 
 function showExcelImportBanner(message, isError = false, isSuccess = false) {
   if (!excelImportBanner) return;
-  excelImportTitle.textContent = isError ? "Excel hata" : isSuccess ? "Excel tamam" : "Excel içe aktarma";
-  excelImportMessage.textContent = message;
-  excelImportBanner.classList.toggle("error", isError);
+  if (typeof excelImportTitle !== "undefined" && excelImportTitle) excelImportTitle.textContent = isError ? "Excel hata" : isSuccess ? "Excel tamam" : "Excel içe aktarma";
+  if (typeof excelImportMessage !== "undefined" && excelImportMessage) excelImportMessage.textContent = message;
+  if (typeof excelImportBanner !== "undefined" && excelImportBanner && excelImportBanner.classList) excelImportBanner.classList.toggle("error", isError);
   if (excelImportBanner) excelImportBanner.hidden = false;
 }
 
@@ -30256,7 +30256,7 @@ function updateStaffExcelPanelVisibility() {
   if (panel) panel.hidden = !active;
   if (active && statusEl && typeof owners !== "undefined") {
     const excelCount = owners.filter((o) => o.source === "excel").length;
-    statusEl.textContent = `Sistemde toplam ${owners.length} hak sahibi kaydı var (${excelCount} kayıt Excel kaynaklı).`;
+    if (typeof statusEl !== "undefined" && statusEl) statusEl.textContent = `Sistemde toplam ${owners.length} hak sahibi kaydı var (${excelCount} kayıt Excel kaynaklı).`;
   }
 }
 
@@ -30559,7 +30559,7 @@ resultsBox?.replaceChildren();
 if (!matches.length) {
   const empty = document.createElement("span");
   empty.style.fontSize = "13px";
-  empty.textContent = "Eşleşen hak sahibi bulunamadı.";
+  if (typeof empty !== "undefined" && empty) empty.textContent = "Eşleşen hak sahibi bulunamadı.";
   resultsBox.append(empty);
 } else {
   const directoryEligibility = typeof getSettlementEligibility === "function" ? getSettlementEligibility() : null;
@@ -30574,7 +30574,7 @@ if (!matches.length) {
     btn.style.flexWrap = "wrap";
     const codeInfo = m.buildingCode ? ` · ${m.buildingCode}` : "";
     const nameSpan = document.createElement("span");
-    nameSpan.textContent = `${m.firstName} ${m.lastName}${codeInfo}`;
+    if (typeof nameSpan !== "undefined" && nameSpan) nameSpan.textContent = `${m.firstName} ${m.lastName}${codeInfo}`;
     btn.append(nameSpan);
 
     const badgeSpan = document.createElement("span");
@@ -30594,7 +30594,7 @@ if (!matches.length) {
       badgeSpan.style.background = "#fef9c3";
       badgeSpan.style.border = "1px solid #fde047";
       badgeSpan.style.color = "#713f12";
-      badgeSpan.textContent = "Henüz tercih yapmadı";
+      if (typeof badgeSpan !== "undefined" && badgeSpan) badgeSpan.textContent = "Henüz tercih yapmadı";
     } else {
       const typesText = prefs.map((pref) => {
         const kind = pref.type === "cash" ? "Nakit uzlaşması" : "Konut tercihi";
@@ -30605,7 +30605,7 @@ if (!matches.length) {
       badgeSpan.style.background = "#dcfce7";
       badgeSpan.style.border = "1px solid #86efac";
       badgeSpan.style.color = "#14532d";
-      badgeSpan.textContent = `Tercih yapıldı: ${typesText}`;
+      if (typeof badgeSpan !== "undefined" && badgeSpan) badgeSpan.textContent = `Tercih yapıldı: ${typesText}`;
     }
     btn.append(badgeSpan);
     resultsBox.append(btn);
@@ -30632,7 +30632,7 @@ const selPrefs = (typeof storedPreferences !== "undefined" ? storedPreferences :
 );
 selectedText?.replaceChildren();
 const titleNode = document.createElement("span");
-titleNode.textContent = `Seçili hak sahibi: ${chosen.firstName} ${chosen.lastName} `;
+if (typeof titleNode !== "undefined" && titleNode) titleNode.textContent = `Seçili hak sahibi: ${chosen.firstName} ${chosen.lastName} `;
 const statusPill = document.createElement("span");
 statusPill.style.display = "inline-flex";
 statusPill.style.alignItems = "center";
@@ -30644,7 +30644,7 @@ if (!selPrefs.length) {
   statusPill.style.background = "#fef9c3";
   statusPill.style.border = "1px solid #fde047";
   statusPill.style.color = "#713f12";
-  statusPill.textContent = "Henüz tercih yapmadı";
+  if (typeof statusPill !== "undefined" && statusPill) statusPill.textContent = "Henüz tercih yapmadı";
 } else {
   const typesText = selPrefs.map((pref) => {
     const kind = pref.type === "cash" ? "Nakit uzlaşması" : "Konut tercihi";
@@ -30655,13 +30655,13 @@ if (!selPrefs.length) {
   statusPill.style.background = "#dcfce7";
   statusPill.style.border = "1px solid #86efac";
   statusPill.style.color = "#14532d";
-  statusPill.textContent = `Tercih yapıldı: ${typesText}`;
+  if (typeof statusPill !== "undefined" && statusPill) statusPill.textContent = `Tercih yapıldı: ${typesText}`;
 }
 selectedText.append(titleNode, statusPill);
 } else {
 selectedDirectoryOwnerId = null;
 if (selectedBar) selectedBar.hidden = true;
-selectedText.textContent = "";
+if (typeof selectedText !== "undefined" && selectedText) selectedText.textContent = "";
 }
 }
 
@@ -30685,7 +30685,7 @@ function renderMissingTcPanel() {
     const tc = String(o.identityNumber || "").replace(/\D/g, "");
     return tc.length !== 11;
   });
-  countEl.textContent = `${missingOwners.length} kişi`;
+  if (typeof countEl !== "undefined" && countEl) countEl.textContent = `${missingOwners.length} kişi`;
 
   if (!missingOwners.length) {
     if (listEl) listEl.innerHTML = '<p class="search-result-message">TC kimlik numarası eksik hak sahibi bulunmuyor.</p>';
@@ -31111,7 +31111,7 @@ ownerSearchResults?.addEventListener("click", (event) => {
   if (ownerSearchResults) ownerSearchResults.hidden = true;
   renderSelectedOwner(owner);
   document.querySelectorAll("#entitlementRows tr[data-owner-id]").forEach((row) => {
-    row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
+    if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   selectedOwnerDetail.scrollIntoView({ behavior: "smooth", block: "start" });
 });
@@ -31173,7 +31173,7 @@ function updateHeirAreaBalanceNote() {
 const noteEl = document.querySelector("#heirAreaBalanceNote");
 if (!noteEl) return;
 if (!deceasedInput.checked) {
-noteEl.textContent = "";
+if (typeof noteEl !== "undefined" && noteEl) noteEl.textContent = "";
 return;
 }
 const holdingAreas = [...holdingList.querySelectorAll('[name="holdingLandArea"]')].map((el) => Number(el.value) || 0);
@@ -31183,7 +31183,7 @@ const heirSum = roundedArea(heirAreas.reduce((a, b) => a + b, 0));
 const diff = roundedArea(heirSum - targetArea);
 const ok = Math.abs(diff) <= 0.02;
 noteEl.style.color = ok ? "#15803d" : "#b91c1c";
-noteEl.textContent = `Mirasçı toplamı: ${formatArea(heirSum)} m² / Hak sahibi arsa payı: ${formatArea(targetArea)} m²` + (ok ? " (Eşit)" : ` (Fark: ${formatArea(diff)} m²)`);
+if (typeof noteEl !== "undefined" && noteEl) noteEl.textContent = `Mirasçı toplamı: ${formatArea(heirSum)} m² / Hak sahibi arsa payı: ${formatArea(targetArea)} m²` + (ok ? " (Eşit)" : ` (Fark: ${formatArea(diff)} m²)`);
 }
 
 document.addEventListener("input", (event) => {
@@ -31433,7 +31433,7 @@ function renderHeirsListing() {
 
   if (allHeirs.length === 0) {
     if (tableBody) tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">Kayıtlı mirasçı bulunamadı.</td></tr>';
-    totalCount.textContent = "0";
+    if (typeof totalCount !== "undefined" && totalCount) totalCount.textContent = "0";
     return;
   }
 
@@ -31464,7 +31464,7 @@ function renderHeirsListing() {
     </tr>`;
   }).join("");
 
-  totalCount.textContent = allHeirs.length;
+  if (typeof totalCount !== "undefined" && totalCount) totalCount.textContent = allHeirs.length;
 }
 
 loadCalculationSettings();
@@ -31529,14 +31529,14 @@ img.src = url;
 img.alt = item.name || `${planType} kat plani`;
 img.style.cssText = "width:100%;height:110px;object-fit:cover;border-radius:6px;display:block;";
 const title = document.createElement("span");
-title.textContent = item.name || `${planType} kat plani`;
+if (typeof title !== "undefined" && title) title.textContent = item.name || `${planType} kat plani`;
 title.style.cssText = "font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
 card.append(img, title);
 if (canManage) {
   const delBtn = document.createElement("button");
   delBtn.type = "button";
   delBtn.className = "project-image-remove";
-  delBtn.textContent = "Kaldir";
+  if (typeof delBtn !== "undefined" && delBtn) delBtn.textContent = "Kaldir";
   delBtn.dataset.removeFloorPlan = item.id;
   delBtn.dataset.planType = planType;
   card.append(delBtn);
@@ -31610,14 +31610,14 @@ if (!window.__tcAssignmentNavClickBound) {
 
     document.querySelectorAll('[data-view]').forEach((item) => {
       const active = item === btn;
-      item.classList.toggle("active", active);
+      if (typeof item !== "undefined" && item && item.classList) item.classList.toggle("active", active);
       item.setAttribute("aria-current", active ? "page" : "false");
     });
 
     document.querySelectorAll('.view').forEach((viewEl) => {
       const isTarget = viewEl.id === "view-tc-assignment";
       if (viewEl) viewEl.hidden = !isTarget;
-      viewEl.classList.toggle("active", isTarget);
+      if (typeof viewEl !== "undefined" && viewEl && viewEl.classList) viewEl.classList.toggle("active", isTarget);
     });
 
     if (typeof renderMissingTcPanel === "function") {
@@ -31641,13 +31641,13 @@ function syncTcAssignmentMenuAndView(openNow = false) {
   if (openNow && !isOwner && tcView) {
     document.querySelectorAll('[data-view]').forEach((el) => {
       const active = el === tcBtn;
-      el.classList.toggle("active", active);
+      if (typeof el !== "undefined" && el && el.classList) el.classList.toggle("active", active);
       el.setAttribute("aria-current", active ? "page" : "false");
     });
     document.querySelectorAll('.view').forEach((v) => {
       const target = v.id === "view-tc-assignment";
       if (v) v.hidden = !target;
-      v.classList.toggle("active", target);
+      if (typeof v !== "undefined" && v && v.classList) v.classList.toggle("active", target);
     });
     if (typeof renderMissingTcPanel === "function") {
       renderMissingTcPanel();
@@ -31703,12 +31703,12 @@ if (!btn) return;
 e.preventDefault();
 e.stopPropagation();
 document.querySelectorAll(".nav-link").forEach((el) => {
-  el.classList.toggle("active", el === btn);
+  if (typeof el !== "undefined" && el && el.classList) el.classList.toggle("active", el === btn);
 });
 document.querySelectorAll(".view").forEach((v) => {
   const match = v.id === "view-tc-assignment";
   if (v) v.hidden = !match;
-  v.classList.toggle("active", match);
+  if (typeof v !== "undefined" && v && v.classList) v.classList.toggle("active", match);
 });
 if (typeof renderMissingTcPanel === "function") renderMissingTcPanel();
 }, true);
