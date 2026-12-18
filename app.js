@@ -30082,19 +30082,19 @@ function renderSelectedProperty(buildingCode) {
 function clearSelectedOwner() {
   selectedOwnerId = null;
   if (selectedOwnerDetail) selectedOwnerDetail.hidden = true;
-  selectedOwnerDetail.replaceChildren();
+  selectedOwnerDetail?.replaceChildren();
   document.querySelectorAll(".selected-entitlement-row").forEach((row) => row.classList.remove("selected-entitlement-row"));
 }
 
 function clearSelectedProperty() {
   selectedBuildingCode = null;
   if (selectedPropertyDetail) selectedPropertyDetail.hidden = true;
-  selectedPropertyDetail.replaceChildren();
+  selectedPropertyDetail?.replaceChildren();
 }
 
 function showOwnerFeedback(message, isError) {
-  ownerFeedback.textContent = message;
-  ownerFeedback.classList.toggle("error", Boolean(isError));
+  if (ownerFeedback) ownerFeedback.textContent = message;
+  ownerFeedback?.classList.toggle("error", Boolean(isError));
   if (ownerFeedback) ownerFeedback.hidden = false;
 }
 
