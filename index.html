@@ -253,7 +253,7 @@
 </script>
 <script id="cashOnlyBridge">
 (function () {
-  function getEmbeddedList() {
+  function getEmbeddedList() { if (typeof owners === "undefined" || !Array.isArray(owners)) return [];
     if (typeof owners !== "undefined" && Array.isArray(owners) && owners.length) return owners;
     if (typeof EXCEL_EMBEDDED_OWNERS !== "undefined" && Array.isArray(EXCEL_EMBEDDED_OWNERS)) return EXCEL_EMBEDDED_OWNERS;
     if (Array.isArray(window.EXCEL_EMBEDDED_OWNERS)) return window.EXCEL_EMBEDDED_OWNERS;

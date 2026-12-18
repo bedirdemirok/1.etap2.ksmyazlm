@@ -1,3 +1,9 @@
+function safeBtoaUtf8(str) {
+  const bytes = new TextEncoder().encode(String(str ?? ""));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return window.btoa(bin);
+}
 
 // Password hashing function for encrypted login
 function hashPassword(password) {
@@ -12,7 +18,7 @@ function hashPassword(password) {
     hash = hash & hash; // Convert to 32bit integer
   }
   // Return as base64 for readability
-  return btoa(String.fromCharCode.apply(null, new Uint16Array([hash % 65536, (hash >> 16) % 65536, hash % 65536])));
+  return safeBtoaUtf8(String.fromCharCode.apply(null, new Uint16Array([hash % 65536, (hash >> 16) % 65536, hash % 65536])));
 }
 
 const navButtons = document.querySelectorAll(".nav-link");
@@ -28390,7 +28396,7 @@ function isStaffGalleryAllowed() {
   }
 }
 
-function updateProjectGalleryPermissions() {
+function updateProjectGalleryPermissions() { if (typeof projectImageInput === "undefined") return;
   const canManage = isStaffGalleryAllowed();
   const uploadLabel = document.querySelector('label[for="projectImageInput"]');
   const actions = document.querySelector(".project-gallery-actions");
