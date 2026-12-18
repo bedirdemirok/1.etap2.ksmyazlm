@@ -31813,6 +31813,9 @@ if (!window.__loginRoleButtonsFixBound) {
 // === LOGIN_STAFF_FIX_END ===
 
 ;(function () {
+  let searchPanelOpen = false;
+  let lastQuery = "";
+
   function pickOwnersList() {
     if (typeof owners !== "undefined" && Array.isArray(owners) && owners.length) return owners;
     if (typeof getEmbeddedList === "function") {
@@ -31823,10 +31826,7 @@ if (!window.__loginRoleButtonsFixBound) {
   }
 
   function normText(v) {
-    return String(v ?? "")
-      .toLocaleLowerCase("tr-TR")
-      .replace(/\s+/g, " ")
-      .trim();
+    return String(v ?? "").toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
   }
 
   function pickField(obj, keys) {
@@ -31841,22 +31841,15 @@ if (!window.__loginRoleButtonsFixBound) {
 
   function extractOwnerRow(o) {
     const first = o?.holdings?.[0] || o?.properties?.[0] || o?.parcels?.[0] || {};
-    const name = pickField(o, ["name", "fullName", "adSoyad", "ownerName", "hakSahibi", "AD SOYAD"]) || "İsimsiz Hak Sahibi";
-    const tc = pickField(o, ["tc", "tcNo", "tckn", "identityNo", "TC", "TC NO", "TC KİMLİK NO"]) || "-";
-    const ada = pickField(o, ["ada", "block", "ADA", "Ada No"]) || pickField(first, ["ada", "block", "ADA"]) || "-";
-    const parsel = pickField(o, ["parsel", "parcel", "PARSEL", "Parsel No"]) || pickField(first, ["parsel", "parcel", "PARSEL"]) || "-";
-    return { name, tc, ada, parsel, raw: o };
+    return {
+      name: pickField(o, ["name", "fullName", "adSoyad", "ownerName", "hakSahibi", "AD SOYAD"]) || "İsimsiz Hak Sahibi",
+      tc: pickField(o, ["tc", "tcNo", "tckn", "identityNo", "TC", "TC NO", "TC KİMLİK NO"]) || "-",
+      ada: pickField(o, ["ada", "block", "ADA", "Ada No"]) || pickField(first, ["ada", "block", "ADA"]) || "-",
+      parsel: pickField(o, ["parsel", "parcel", "PARSEL", "Parsel No"]) || pickField(first, ["parsel", "parcel", "PARSEL"]) || "-"
+    };
   }
 
   function findOwnersContainer() {
-    const selectors = [
-      "#ownersList", "#ownerDirectoryList", "#ownerList", "#ownersTableBody",
-      "[data-owner-list]", ".owners-list", ".owner-directory"
-    ];
-    for (const s of selectors) {
-      const el = document.querySelector(s);
-      if (el) return el;
-    }
     const section =
       document.querySelector("#ownersView, #ownersSection, [data-view='owners'], [data-section='owners']") ||
       document.querySelector("main") ||
@@ -31871,37 +31864,38 @@ if (!window.__loginRoleButtonsFixBound) {
     return host;
   }
 
-  function renderOwnerDirectory(queryText = "") {
+  function renderOwnerDirectory(queryText = lastQuery, openPanel = searchPanelOpen, focusInput = false) {
+    lastQuery = queryText;
+    searchPanelOpen = openPanel;
     const host = findOwnersContainer();
     if (!host) return;
 
     const q = normText(queryText);
     const rows = pickOwnersList().map(extractOwnerRow);
     const filtered = q
-      ? rows.filter((r) =>
-          normText(`${r.name} ${r.tc} ${r.ada} ${r.parsel}`).includes(q)
-        )
+      ? rows.filter((r) => normText(`${r.name} ${r.tc} ${r.ada} ${r.parsel}`).includes(q))
       : rows;
 
-    const itemsHtml = filtered.length
-      ? filtered
-          .slice(0, 200)
-          .map(
-            (r) => `
-              <div class="codex-owner-card" style="padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#f9fafb;">
-                <div style="font-weight:700;font-size:15px;color:#111827;">${r.name}</div>
-                <div style="font-size:13px;color:#374151;margin-top:4px;">
-                  <strong>TC:</strong> ${r.tc} &nbsp;|&nbsp;
-                  <strong>Ada:</strong> ${r.ada} &nbsp;|&nbsp;
-                  <strong>Parsel:</strong> ${r.parsel}
-                </div>
-              </div>`
-          )
-          .join("")
-      : `<div style="padding:12px;color:#6b7280;">Aramaya uygun hak sahibi bulunamadı.</div>`;
+    const cardsHtml = filtered.slice(0, 200).map((r) => `
+      <div class="codex-owner-card" data-owner-trigger="1"
+        style="padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#f9fafb;cursor:pointer;">
+        <div style="font-weight:700;font-size:15px;color:#111827;">${r.name}</div>
+        <div style="font-size:13px;color:#374151;margin-top:4px;">
+          <strong>TC:</strong> ${r.tc} &nbsp;|&nbsp;
+          <strong>Ada:</strong> ${r.ada} &nbsp;|&nbsp;
+          <strong>Parsel:</strong> ${r.parsel}
+        </div>
+      </div>`).join("");
 
     host.innerHTML = `
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <button id="codexOwnerToggleBtn" type="button"
+          style="padding:8px 14px;border:1px solid #15803d;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:600;cursor:pointer;">
+          Hak Sahibi Arama ${openPanel ? "Kapat" : "Aç"}
+        </button>
+        <span style="font-size:13px;color:#4b5563;">${filtered.length} / ${rows.length} kayıt</span>
+      </div>
+      <div id="codexOwnerSearchDrawer" style="display:${openPanel ? "flex" : "none"};gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
         <input id="codexOwnerSearchInput" type="search" value="${String(queryText).replace(/"/g, "&quot;")}"
           placeholder="Hak sahibi adı, TC, ada veya parsel ara..."
           style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #9ca3af;border-radius:8px;" />
@@ -31909,32 +31903,40 @@ if (!window.__loginRoleButtonsFixBound) {
           style="padding:9px 16px;border:0;border-radius:8px;background:#15803d;color:#fff;font-weight:600;cursor:pointer;">
           Ara
         </button>
-        <span style="font-size:13px;color:#4b5563;">${filtered.length} / ${rows.length} kayıt</span>
       </div>
-      <div id="codexOwnerDirectoryResults">${itemsHtml}</div>
+      <div id="codexOwnerDirectoryResults">${cardsHtml || '<div style="padding:12px;color:#6b7280;">Kayıt bulunamadı.</div>'}</div>
     `;
 
+    const toggleBtn = host.querySelector("#codexOwnerToggleBtn");
     const input = host.querySelector("#codexOwnerSearchInput");
     const btn = host.querySelector("#codexOwnerSearchBtn");
-    const runSearch = () => renderOwnerDirectory(input ? input.value : "");
 
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => renderOwnerDirectory(lastQuery, !searchPanelOpen, !searchPanelOpen));
+    }
+    const runSearch = () => renderOwnerDirectory(input ? input.value : "", true, false);
     if (btn) btn.addEventListener("click", runSearch);
     if (input) {
       input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          runSearch();
-        }
+        if (e.key === "Enter") { e.preventDefault(); runSearch(); }
       });
+      if (focusInput) setTimeout(() => input.focus(), 30);
     }
+
+    host.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
+      card.addEventListener("click", () => {
+        const ownerName = card.querySelector("div")?.textContent?.trim() || "";
+        renderOwnerDirectory(ownerName, true, true);
+      });
+    });
   }
 
   window.renderOwnerDirectory = renderOwnerDirectory;
-  document.addEventListener("DOMContentLoaded", () => renderOwnerDirectory(""));
+  document.addEventListener("DOMContentLoaded", () => renderOwnerDirectory("", false, false));
   document.addEventListener("click", (e) => {
     const trigger = e.target && e.target.closest("a,button,[data-view],[data-tab]");
     if (trigger && /hak.?sahip|owner/i.test(trigger.textContent || trigger.dataset.view || trigger.dataset.tab || "")) {
-      setTimeout(() => renderOwnerDirectory(""), 80);
+      setTimeout(() => renderOwnerDirectory(lastQuery, searchPanelOpen, false), 80);
     }
   });
 })();
