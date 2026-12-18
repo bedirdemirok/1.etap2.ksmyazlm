@@ -28152,9 +28152,9 @@ function clearPreferenceSearchState() {
   preferenceGroupPickerOpen = new Set();
   renderedPreferenceSubjects = new Map();
   preferenceSearchForm.reset();
-  preferenceSearchResults.replaceChildren();
+  preferenceSearchResults?.replaceChildren();
   if (preferenceSearchResults) preferenceSearchResults.hidden = true;
-  selectedPreferenceOwner.replaceChildren();
+  selectedPreferenceOwner?.replaceChildren();
   if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = true;
   if (preferenceFeedback) preferenceFeedback.hidden = true;
 }
@@ -28436,7 +28436,7 @@ function _unused_updateProjectGalleryPermissions() {
 function renderProjectGallery(images) {
   projectGalleryObjectUrls.forEach((url) => URL.revokeObjectURL(url));
   projectGalleryObjectUrls = [];
-  projectGallery.replaceChildren();
+  projectGallery?.replaceChildren();
 
   if (!images.length) {
     const emptyState = document.createElement("div");
@@ -28995,7 +28995,7 @@ function renderManualHousingResults() {
   const landArea = getPositiveNumber(manualHousingAreaInput.value);
   if (!landArea) {
     if (manualHousingResults) manualHousingResults.hidden = true;
-    manualHousingResults.replaceChildren();
+    manualHousingResults?.replaceChildren();
     return;
   }
 
@@ -30555,7 +30555,7 @@ const matches = owners.filter((o) =>
   normalizeTurkishSearch(`${o.firstName || ""} ${o.lastName || ""}`).includes(q)
 ).slice(0, 12);
 if (resultsBox) resultsBox.hidden = false;
-resultsBox.replaceChildren();
+resultsBox?.replaceChildren();
 if (!matches.length) {
   const empty = document.createElement("span");
   empty.style.fontSize = "13px";
@@ -30613,7 +30613,7 @@ if (!matches.length) {
 }
 } else {
 if (resultsBox) resultsBox.hidden = true;
-resultsBox.replaceChildren();
+resultsBox?.replaceChildren();
 }
 
 const chosen = selectedDirectoryOwnerId
@@ -30630,7 +30630,7 @@ const selRowKeys = new Set(
 const selPrefs = (typeof storedPreferences !== "undefined" ? storedPreferences : []).filter((pref) =>
   pref.createdByOwnerId === chosen.id || (pref.memberKeys || []).some((key) => selRowKeys.has(key))
 );
-selectedText.replaceChildren();
+selectedText?.replaceChildren();
 const titleNode = document.createElement("span");
 titleNode.textContent = `Seçili hak sahibi: ${chosen.firstName} ${chosen.lastName} `;
 const statusPill = document.createElement("span");
@@ -30850,9 +30850,9 @@ function createParcelRow(parcel) {
 
 function openOwnerForm(owner) {
   ownerForm.reset();
-  holdingList.replaceChildren();
-  heirList.replaceChildren();
-  parcelList.replaceChildren();
+  holdingList?.replaceChildren();
+  heirList?.replaceChildren();
+  parcelList?.replaceChildren();
   ownerForm.elements.ownerId.value = owner ? owner.id : "";
   { const _el = document.querySelector("#ownerFormTitle"); if (_el) _el.textContent = owner ? "Hak sahibi bilgilerini güncelle" : "Yeni hak sahibi"; }
   if (owner) {
@@ -30880,9 +30880,9 @@ function openOwnerForm(owner) {
 function closeOwnerForm() {
   if (ownerFormPanel) ownerFormPanel.hidden = true;
   ownerForm.reset();
-  holdingList.replaceChildren();
-  heirList.replaceChildren();
-  parcelList.replaceChildren();
+  holdingList?.replaceChildren();
+  heirList?.replaceChildren();
+  parcelList?.replaceChildren();
 }
 
 document.querySelector("#addOwnerButton")?.addEventListener("click", () => {
@@ -31056,7 +31056,7 @@ selectedPreferenceOwner?.addEventListener("click", (event) => {
     preferenceGroupPickerOpen = new Set();
     renderedPreferenceSubjects = new Map();
     if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = true;
-    selectedPreferenceOwner.replaceChildren();
+    selectedPreferenceOwner?.replaceChildren();
   }
 });
 preferenceRecordsElement?.addEventListener("click", (event) => {
@@ -31203,7 +31203,7 @@ const resultsBox = document.querySelector("#ownerDirectorySearchResults");
 if (searchInput) searchInput.value = "";
 if (resultsBox) {
   if (resultsBox) resultsBox.hidden = true;
-  resultsBox.replaceChildren();
+  resultsBox?.replaceChildren();
 }
 renderOwners();
 return;
@@ -31508,7 +31508,7 @@ label.style.display = canManage ? "inline-flex" : "none";
 }
 const list = document.querySelector(`.floor-plan-list[data-plan-list="${planType}"]`);
 if (!list) return;
-list.replaceChildren();
+list?.replaceChildren();
 if (!items.length) {
 const empty = document.createElement("p");
 empty.style.cssText = "margin:0;font-size:12px;opacity:0.75;";
