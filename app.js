@@ -28442,7 +28442,7 @@ function renderProjectGallery(images) {
     const emptyState = document.createElement("div");
     emptyState.className = "project-gallery-empty";
     if (typeof emptyState !== "undefined" && emptyState) emptyState.textContent = isStaffGalleryAllowed() ? "Henüz proje görseli eklenmedi. Görselleri yükle düğmesini kullanabilirsiniz." : "Henüz proje görseli eklenmedi.";
-    projectGallery?.append(emptyState);
+    projectGallery.append(emptyState);
     return;
   }
 
@@ -28468,9 +28468,9 @@ function renderProjectGallery(images) {
     removeButton.dataset.removeImage = image.id;
     removeButton.setAttribute("aria-label", `${image.name} görselini kaldır`);
     if (typeof removeButton !== "undefined" && removeButton) removeButton.textContent = "Kaldır";
-    if (isStaffGalleryAllowed()) footer?.append(name, removeButton); else footer?.append(name);
-    card?.append(preview, footer);
-    projectGallery?.append(card);
+    if (isStaffGalleryAllowed()) footer.append(name, removeButton); else footer.append(name);
+    card.append(preview, footer);
+    projectGallery.append(card);
   });
 }
 
@@ -29877,7 +29877,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows?.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  rows.querySelectorAll("tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
@@ -30560,7 +30560,7 @@ if (!matches.length) {
   const empty = document.createElement("span");
   empty.style.fontSize = "13px";
   if (typeof empty !== "undefined" && empty) empty.textContent = "Eşleşen hak sahibi bulunamadı.";
-  resultsBox?.append(empty);
+  resultsBox.append(empty);
 } else {
   const directoryEligibility = typeof getSettlementEligibility === "function" ? getSettlementEligibility() : null;
   matches.forEach((m) => {
@@ -30575,7 +30575,7 @@ if (!matches.length) {
     const codeInfo = m.buildingCode ? ` · ${m.buildingCode}` : "";
     const nameSpan = document.createElement("span");
     if (typeof nameSpan !== "undefined" && nameSpan) nameSpan.textContent = `${m.firstName} ${m.lastName}${codeInfo}`;
-    btn?.append(nameSpan);
+    btn.append(nameSpan);
 
     const badgeSpan = document.createElement("span");
     const rowKeys = new Set(
@@ -30607,8 +30607,8 @@ if (!matches.length) {
       badgeSpan.style.color = "#14532d";
       if (typeof badgeSpan !== "undefined" && badgeSpan) badgeSpan.textContent = `Tercih yapıldı: ${typesText}`;
     }
-    btn?.append(badgeSpan);
-    resultsBox?.append(btn);
+    btn.append(badgeSpan);
+    resultsBox.append(btn);
   });
 }
 } else {
@@ -30657,7 +30657,7 @@ if (!selPrefs.length) {
   statusPill.style.color = "#14532d";
   if (typeof statusPill !== "undefined" && statusPill) statusPill.textContent = `Tercih yapıldı: ${typesText}`;
 }
-selectedText?.append(titleNode, statusPill);
+selectedText.append(titleNode, statusPill);
 } else {
 selectedDirectoryOwnerId = null;
 if (selectedBar) selectedBar.hidden = true;
@@ -30824,7 +30824,7 @@ function createHoldingRow(interest) {
     <label class="form-field"><span>İnşaat alanı (m², bilgi amaçlı)</span><input name="holdingConstructionArea" type="number" min="0" step="0.01" value="${escapeHTML(interest.constructionArea || "")}"></label>
     <label class="form-field"><span>Nakit uzlaşma bedeli (TL, Excel)</span><input name="holdingCashSettlementAmount" type="number" min="0" step="0.01" value="${escapeHTML(interest.cashSettlementAmount ?? "")}"></label>
     <button class="remove-holding-button" type="button" aria-label="Taşınmaz payını kaldır">×</button>`;
-  holdingList?.append(row);
+  holdingList.append(row);
 }
 
 function createHeirRow(heir) {
@@ -30835,7 +30835,7 @@ function createHeirRow(heir) {
     <label class="form-field"><span>TC kimlik numarası</span><input name="heirIdentityNumber" inputmode="numeric" pattern="[0-9]{11}" minlength="11" maxlength="11" required value="${escapeHTML(heir.identityNumber || "")}"></label>
     <label class="form-field"><span>Pay (m², isteğe bağlı)</span><input name="heirLandArea" type="number" min="0" step="0.01" value="${escapeHTML(heir.landArea || "")}"></label>
     <button class="remove-heir-button" type="button" aria-label="İntikal kişisini kaldır">×</button>`;
-  heirList?.append(row);
+  heirList.append(row);
 }
 
 function createParcelRow(parcel) {
@@ -30845,7 +30845,7 @@ function createParcelRow(parcel) {
     <label class="form-field"><span>Parsel</span><input name="parcelNumber" maxlength="30" value="${escapeHTML(parcel.parcel || "")}"></label>
     <label class="form-field"><span>Toplam ada alanı (m²)</span><input name="parcelTotalArea" type="number" min="0" step="0.01" value="${escapeHTML(parcel.totalArea || "")}"></label>
     <button class="remove-parcel-button" type="button" aria-label="Taşınmaz bilgisini kaldır">×</button>`;
-  parcelList?.append(row);
+  parcelList.append(row);
 }
 
 function openOwnerForm(owner) {
@@ -31176,9 +31176,9 @@ if (!deceasedInput.checked) {
 if (typeof noteEl !== "undefined" && noteEl) noteEl.textContent = "";
 return;
 }
-const holdingAreas = [...holdingList?.querySelectorAll('[name="holdingLandArea"]')].map((el) => Number(el.value) || 0);
+const holdingAreas = [...holdingList.querySelectorAll('[name="holdingLandArea"]')].map((el) => Number(el.value) || 0);
 const targetArea = roundedArea(holdingAreas.reduce((a, b) => a + b, 0));
-const heirAreas = [...heirList?.querySelectorAll('[name="heirLandArea"]')].map((el) => Number(el.value) || 0);
+const heirAreas = [...heirList.querySelectorAll('[name="heirLandArea"]')].map((el) => Number(el.value) || 0);
 const heirSum = roundedArea(heirAreas.reduce((a, b) => a + b, 0));
 const diff = roundedArea(heirSum - targetArea);
 const ok = Math.abs(diff) <= 0.02;
@@ -31226,13 +31226,13 @@ if (!storageReady) return;
 
 const formData = new FormData(ownerForm);
 const deceased = deceasedInput.checked;
-const parcels = [...parcelList?.querySelectorAll(".parcel-row")].map((row) => ({
+const parcels = [...parcelList.querySelectorAll(".parcel-row")].map((row) => ({
 ada: row.querySelector('[name="parcelAda"]').value.trim(),
 parcel: row.querySelector('[name="parcelNumber"]').value.trim(),
 totalArea: row.querySelector('[name="parcelTotalArea"]').value
 })).filter((parcel) => parcel.ada || parcel.parcel || parcel.totalArea);
 
-const interests = [...holdingList?.querySelectorAll(".holding-row")].map((row) => ({
+const interests = [...holdingList.querySelectorAll(".holding-row")].map((row) => ({
 buildingCode: row.querySelector('[name="holdingBuildingCode"]').value.trim(),
 landArea: row.querySelector('[name="holdingLandArea"]').value,
 participationNumber: normalizeParticipationNumber(row.querySelector('[name="holdingParticipationNumber"]').value),
@@ -31246,7 +31246,7 @@ const existingId = String(formData.get("ownerId") || "").trim();
 const previousOwner = existingId ? owners.find((item) => item.id === existingId) : null;
 
 if (deceased) {
-const rawHeirRows = [...heirList?.querySelectorAll(".heir-row")];
+const rawHeirRows = [...heirList.querySelectorAll(".heir-row")];
 if (!rawHeirRows.length) {
   showOwnerFeedback("Ölü seçeneği işaretlendiğinde en az bir mirasçı eklemelisiniz.", true);
   return;
@@ -31515,7 +31515,7 @@ empty.style.cssText = "margin:0;font-size:12px;opacity:0.75;";
 empty.textContent = canManage
   ? `${planType} kat plani henuz eklenmedi. Yukle butonunu kullanabilirsiniz.`
   : `${planType} kat plani henuz eklenmedi.`;
-list?.append(empty);
+list.append(empty);
 return;
 }
 items.forEach((item) => {
@@ -31531,7 +31531,7 @@ img.style.cssText = "width:100%;height:110px;object-fit:cover;border-radius:6px;
 const title = document.createElement("span");
 if (typeof title !== "undefined" && title) title.textContent = item.name || `${planType} kat plani`;
 title.style.cssText = "font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
-card?.append(img, title);
+card.append(img, title);
 if (canManage) {
   const delBtn = document.createElement("button");
   delBtn.type = "button";
@@ -31539,9 +31539,9 @@ if (canManage) {
   if (typeof delBtn !== "undefined" && delBtn) delBtn.textContent = "Kaldir";
   delBtn.dataset.removeFloorPlan = item.id;
   delBtn.dataset.planType = planType;
-  card?.append(delBtn);
+  card.append(delBtn);
 }
-list?.append(card);
+list.append(card);
 });
 }
 
@@ -31923,7 +31923,7 @@ if (!window.__loginRoleButtonsFixBound) {
       if (focusInput) setTimeout(() => input.focus(), 30);
     }
 
-    host?.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
+    host.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
       card.addEventListener("click", () => {
         const ownerName = card.querySelector("div")?.textContent?.trim() || "";
         renderOwnerDirectory(ownerName, true, true);
