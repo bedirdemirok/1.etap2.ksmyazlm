@@ -31811,3 +31811,130 @@ if (!window.__loginRoleButtonsFixBound) {
   });
 }
 // === LOGIN_STAFF_FIX_END ===
+
+;(function () {
+  function pickOwnersList() {
+    if (typeof owners !== "undefined" && Array.isArray(owners) && owners.length) return owners;
+    if (typeof getEmbeddedList === "function") {
+      const emb = getEmbeddedList();
+      if (Array.isArray(emb) && emb.length) return emb;
+    }
+    return [];
+  }
+
+  function normText(v) {
+    return String(v ?? "")
+      .toLocaleLowerCase("tr-TR")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function pickField(obj, keys) {
+    if (!obj || typeof obj !== "object") return "";
+    for (const k of keys) {
+      if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+        return String(obj[k]).trim();
+      }
+    }
+    return "";
+  }
+
+  function extractOwnerRow(o) {
+    const first = o?.holdings?.[0] || o?.properties?.[0] || o?.parcels?.[0] || {};
+    const name = pickField(o, ["name", "fullName", "adSoyad", "ownerName", "hakSahibi", "AD SOYAD"]) || "İsimsiz Hak Sahibi";
+    const tc = pickField(o, ["tc", "tcNo", "tckn", "identityNo", "TC", "TC NO", "TC KİMLİK NO"]) || "-";
+    const ada = pickField(o, ["ada", "block", "ADA", "Ada No"]) || pickField(first, ["ada", "block", "ADA"]) || "-";
+    const parsel = pickField(o, ["parsel", "parcel", "PARSEL", "Parsel No"]) || pickField(first, ["parsel", "parcel", "PARSEL"]) || "-";
+    return { name, tc, ada, parsel, raw: o };
+  }
+
+  function findOwnersContainer() {
+    const selectors = [
+      "#ownersList", "#ownerDirectoryList", "#ownerList", "#ownersTableBody",
+      "[data-owner-list]", ".owners-list", ".owner-directory"
+    ];
+    for (const s of selectors) {
+      const el = document.querySelector(s);
+      if (el) return el;
+    }
+    const section =
+      document.querySelector("#ownersView, #ownersSection, [data-view='owners'], [data-section='owners']") ||
+      document.querySelector("main") ||
+      document.body;
+    let host = section.querySelector("#codexOwnerDirectoryBox");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "codexOwnerDirectoryBox";
+      host.style.cssText = "margin:16px 0;padding:14px;border:1px solid #d1d5db;border-radius:10px;background:#fff;";
+      section.prepend(host);
+    }
+    return host;
+  }
+
+  function renderOwnerDirectory(queryText = "") {
+    const host = findOwnersContainer();
+    if (!host) return;
+
+    const q = normText(queryText);
+    const rows = pickOwnersList().map(extractOwnerRow);
+    const filtered = q
+      ? rows.filter((r) =>
+          normText(`${r.name} ${r.tc} ${r.ada} ${r.parsel}`).includes(q)
+        )
+      : rows;
+
+    const itemsHtml = filtered.length
+      ? filtered
+          .slice(0, 200)
+          .map(
+            (r) => `
+              <div class="codex-owner-card" style="padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#f9fafb;">
+                <div style="font-weight:700;font-size:15px;color:#111827;">${r.name}</div>
+                <div style="font-size:13px;color:#374151;margin-top:4px;">
+                  <strong>TC:</strong> ${r.tc} &nbsp;|&nbsp;
+                  <strong>Ada:</strong> ${r.ada} &nbsp;|&nbsp;
+                  <strong>Parsel:</strong> ${r.parsel}
+                </div>
+              </div>`
+          )
+          .join("")
+      : `<div style="padding:12px;color:#6b7280;">Aramaya uygun hak sahibi bulunamadı.</div>`;
+
+    host.innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="codexOwnerSearchInput" type="search" value="${String(queryText).replace(/"/g, "&quot;")}"
+          placeholder="Hak sahibi adı, TC, ada veya parsel ara..."
+          style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #9ca3af;border-radius:8px;" />
+        <button id="codexOwnerSearchBtn" type="button"
+          style="padding:9px 16px;border:0;border-radius:8px;background:#15803d;color:#fff;font-weight:600;cursor:pointer;">
+          Ara
+        </button>
+        <span style="font-size:13px;color:#4b5563;">${filtered.length} / ${rows.length} kayıt</span>
+      </div>
+      <div id="codexOwnerDirectoryResults">${itemsHtml}</div>
+    `;
+
+    const input = host.querySelector("#codexOwnerSearchInput");
+    const btn = host.querySelector("#codexOwnerSearchBtn");
+    const runSearch = () => renderOwnerDirectory(input ? input.value : "");
+
+    if (btn) btn.addEventListener("click", runSearch);
+    if (input) {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runSearch();
+        }
+      });
+    }
+  }
+
+  window.renderOwnerDirectory = renderOwnerDirectory;
+  document.addEventListener("DOMContentLoaded", () => renderOwnerDirectory(""));
+  document.addEventListener("click", (e) => {
+    const trigger = e.target && e.target.closest("a,button,[data-view],[data-tab]");
+    if (trigger && /hak.?sahip|owner/i.test(trigger.textContent || trigger.dataset.view || trigger.dataset.tab || "")) {
+      setTimeout(() => renderOwnerDirectory(""), 80);
+    }
+  });
+})();
