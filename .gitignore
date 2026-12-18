@@ -1,0 +1,5 @@
+﻿_backups/
+.vs/
+*.bak
+*.bak*
+*.xlsx

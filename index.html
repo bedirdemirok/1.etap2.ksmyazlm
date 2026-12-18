@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esentepe Mahallesi Kentsel Dönüşüm 1. Etap 2. Kısım</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f5f7f6; color: #18221e; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar { width: 220px; min-width: 220px; background: #ffffff; border-right: 1px solid #e2e8e5; padding: 16px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn { width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: #2b3a34; cursor: pointer; }
+    .nav-btn.active { background: #e8f3ed; color: #166534; font-weight: 600; }
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar { height: 54px; background: #ffffff; border-bottom: 1px solid #e2e8e5; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-size: 13px; color: #5b6b64; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-logout { border: 1px solid #d1dbd6; background: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .content { max-width: 1040px; width: 100%; margin: 24px auto; padding: 0 24px; box-sizing: border-box; }
+    .hero-card { background: #ffffff; border: 1px solid #e2e8e5; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; color: #4d7c63; font-weight: 700; margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; font-size: 32px; color: #13201a; }
+    .subtitle { margin: 0 0 20px; color: #4b5d55; font-size: 14px; }
+    .notice-box { background: #fbfaf2; border: 1px solid #efe7c2; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #4e4932; margin-bottom: 22px; line-height: 1.5; }
+    .search-box { border: 1px solid #e2e8e5; border-radius: 10px; padding: 18px; background: #fcfdfb; }
+    .search-label { display: block; font-size: 12px; color: #5b6b64; margin-bottom: 8px; }
+    .search-row { display: flex; gap: 10px; }
+    .search-input { flex: 1; height: 42px; border: 1px solid #cfd8d3; border-radius: 8px; padding: 0 14px; font-size: 14px; }
+    .btn-search { height: 42px; padding: 0 22px; border: 0; border-radius: 8px; background: #1f7a4c; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-label="Giriş ekranı">
+    <div class="login-container">
+      <div class="login-header">
+        <h1>ESENTEPE YAZILIM</h1>
+        <p class="login-subtitle">SİVAS BELEDİYESİ KENTSEL DÖNÜŞÜM MÜDÜRLÜĞÜ</p>
+        <p class="login-project">ESENTEPE MAHALLESİ 1. ETAP 2. KISIM KENTSEL DÖNÜŞÜM PROJESİ</p>
+      </div>
+      <div class="login-card" id="loginCard">
+        <h2>Giriş türünü seçin</h2>
+        <div class="login-role-actions" id="loginRoleActions">
+          <button class="primary-button login-role-button" id="showStaffLogin" type="button">Personel girişi</button>
+          <button class="primary-button login-role-button" id="showOwnerLogin" type="button">Hak sahibi girişi</button>
+        </div>
+        <div class="login-form-panel" id="loginFormPanel" hidden>
+          <button class="login-back-button" id="backToLoginChoices" type="button">Giriş seçimine dön</button>
+          <form class="login-form" id="ownerLoginForm" hidden>
+            <label class="form-field" for="ownerLoginIdentity"><span>Kullanıcı adı · TC kimlik numarası</span><input id="ownerLoginIdentity" name="username" type="text" inputmode="numeric" autocomplete="username" pattern="[0-9]{11}" maxlength="11" required></label>
+            <label class="form-field" for="ownerLoginPassword"><span>Parola · TC kimlik numarası</span><input id="ownerLoginPassword" name="password" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required></label>
+            <p class="login-feedback" id="ownerLoginFeedback" role="status" aria-live="polite" hidden></p>
+            <button class="primary-button" type="submit">Giriş yap</button>
+          </form>
+          <form class="login-form" id="staffLoginForm" hidden>
+            <label class="form-field" for="staffLoginUsername"><span>Kullanıcı adı</span><input id="staffLoginUsername" name="username" type="text" autocomplete="username" required></label>
+            <label class="form-field" for="staffLoginPassword"><span>Parola</span><input id="staffLoginPassword" name="password" type="password" autocomplete="current-password" required></label>
+            <p class="login-feedback" id="staffLoginFeedback" role="status" aria-live="polite" hidden></p>
+            <button class="primary-button" type="submit">Giriş yap</button>
+          </form>
+        </div>
+      </div>
+      <section class="login-timeline-panel" aria-label="Proje takvimi">
+        <article class="panel progress-panel">
+          <div class="panel-heading">
+            <div><div class="panel-eyebrow">PROJE TAKVİMİ</div><h3>Dönüşüm süreci</h3></div>
+            <span class="status-chip"><i></i> Devam ediyor</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item completed"><span class="timeline-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span><div><strong>Bilgilendirme ve ön hazırlık</strong><small>Tamamlandı · Örnek aşama</small></div><span class="timeline-date">2025</span></div>
+            <div class="timeline-item current"><span class="timeline-marker"><span></span></span><div><strong>Hak sahipliği tespit çalışması</strong><small>Devam ediyor · Örnek aşama</small></div><span class="timeline-date">Sıradaki</span></div>
+            <div class="timeline-item"><span class="timeline-marker"></span><div><strong>Uzlaşma görüşmeleri</strong><small>Henüz başlamadı</small></div><span class="timeline-date">—</span></div>
+            <div class="timeline-item"><span class="timeline-marker"></span><div><strong>Uygulama ve teslim</strong><small>Takvim daha sonra duyurulacak</small></div><span class="timeline-date">—</span></div>
+          </div>
+        </article>
+      </section>
+      <section class="login-announcements" aria-labelledby="loginAnnouncementsTitle">
+        <h2 id="loginAnnouncementsTitle">Duyurular</h2>
+        <div class="login-announcement-list">
+          <article><span>ÖRNEK DUYURU</span><h3>Hak sahibi bilgi paneli</h3><p>Proje sürecine ilişkin bilgilendirmeler bu alanda paylaşılacaktır.</p></article>
+          <article><span>BİLGİLENDİRME</span><h3>Uzlaşma süreci</h3><p>Uzlaşma şartları ve takvim netleştikçe yeni duyurular yayımlanacaktır.</p></article>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sideNav">
+      <button type="button" class="nav-btn" data-view="owners">Hak sahipleri</button>
+      <button type="button" class="nav-btn" data-view="settlement">Uzlaşma hesabım</button>
+      <button type="button" class="nav-btn" data-view="cash-only">Nakit uzlaşması</button>
+      <button type="button" class="nav-btn" data-view="manual-calculator">Konut hesaplama</button>
+      <button type="button" class="nav-btn active" data-view="preferences">Konut tercihi</button>
+      <button type="button" class="nav-btn" data-view="preference-results">Tercih sonuçları</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>Hak sahibi paneli / <strong id="breadcrumbCurrent">Konut tercihi</strong></div>
+        <div class="topbar-actions">
+          <span>Personel oturumu</span>
+          <button type="button" class="btn-logout" id="logoutBtn">Çıkış</button>
+        </div>
+      </header>
+      <main class="content">
+        <section class="hero-card" id="panelContainer">
+          <div class="eyebrow">— KONUT TERCİHİ</div>
+          <h1 id="panelTitle">Hak sahibi konut tercihi</h1>
+          <p class="subtitle" id="panelSubtitle">Hak sahibini arayın; tek başına veya uygun ortaklarıyla tercih senaryosunu ve borç hesabını inceleyip kaydedin.</p>
+          <div class="notice-box">
+            <strong>Bilgilendirme:</strong> Bu taslakta tercihler yalnızca bu tarayıcıda saklanır; başka cihazlarla paylaşılmaz ve resmi başvuru yerine geçmez. E kodlu yapılarda tercih sonuçları, tüm hak sahiplerinin kayıtları tamamlanana kadar kesinleşmiş sayılmaz.
+          </div>
+          <div class="search-box">
+            <label class="search-label" for="ownerSearchInput">Ad, soyad veya TC kimlik numarası</label>
+            <form id="ownerSearchForm" class="search-row">
+              <input id="ownerSearchInput" class="search-input" type="text" placeholder="Hak sahibini arayın" />
+              <button id="ownerSearchBtn" class="btn-search" type="submit">Ara</button>
+            </div></form><div id="ownerSearchResults" hidden></div>
+            <div id="searchResultsArea" style="margin-top:16px;"></div>
+          </div>
+        </section>
+      <section id="view-preference-results" class="view hero-card" data-view-panel="preference-results" hidden><div id="preferenceInventorySummary"></div><div id="preferenceAdaResults"></div><div id="preferenceRecords"></div></section>
+      
+  <section id="view-cash-only" class="view hero-card" data-view-panel="cash-only" hidden>
+    <div id="cashOnlySummary"></div>
+    <div id="cashOnlyList"></div>
+  </section>
+  <section id="view-manual-calculator" class="view hero-card" data-view-panel="manual-calculator" hidden>
+    <form id="manualHousingForm" class="search-box" onsubmit="return false;">
+      <label class="search-label" for="manualHousingArea">Arsa payı (m²)</label>
+      <div class="search-row">
+        <input id="manualHousingArea" class="search-input" type="number" step="0.01" placeholder="Örn: 120" />
+        <button type="submit" class="btn-search">Hesapla</button>
+      </div>
+    </form>
+    <div id="manualHousingResults" style="margin-top:16px;" hidden></div>
+  </section>
+      </main>
+    </div>
+  </div>
+  <!-- Proje Galerisi Paneli (Excel entegrasyonu için gereklidir) -->
+  <article class="panel project-gallery-panel" id="projectGalleryPanel" hidden>
+    <div class="panel-heading">
+      <div><div class="panel-eyebrow">PROJE GALERİSİ</div><h3>Proje Galerisi</h3></div>
+    </div>
+    <div class="project-gallery-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <!-- Excel butonları burada yerlenecek -->
+    </div>
+  </article>
+  <script src="./excel_embedded_data.js"></script>
+  <script src="./app.js"></script>
+<script id="forceBootScript">
+(function () {
+  const meta = {
+    "owners": ["HAK SAHİPLERİ", "Hak sahipleri", "Hak sahiplerini ve hisse durumlarını görüntüleyin."],
+    "settlement": ["UZLAŞMA HESABIM", "Uzlaşma hesabım", "Hisse ve uzlaşma hesap detaylarını inceleyin."],
+    "cash-only": ["NAKİT UZLAŞMASI", "Nakit uzlaşması", "33,5 m² altı ve nakit uzlaşma durumlarını görüntüleyin."],
+    "manual-calculator": ["KONUT HESAPLAMA", "Konut hesaplama", "× 0,67 katsayısı ve konut borçlanma hesaplamalarını yapın."],
+    "preferences": ["KONUT TERCİHİ", "Hak sahibi konut tercihi", "Hak sahibini arayın; tek başına veya uygun ortaklarıyla tercih senaryosunu ve borç hesabını inceleyip kaydedin."],
+    "preference-results": ["TERCİH SONUÇLARI", "Tercih sonuçları", "Kaydedilen tercih senaryolarını ve sonuçları inceleyin."]
+  };
+
+  function ensureSections() {
+    const host = document.getElementById("viewsHost");
+    if (!host) return;
+    host.querySelectorAll("[data-view-panel]").forEach((el) => {
+      const key = el.getAttribute("data-view-panel");
+      if (el.tagName !== "SECTION") {
+        const sec = document.createElement("section");
+        sec.id = el.id || ("view-" + key);
+        sec.className = "view";
+        sec.setAttribute("data-view-panel", key);
+        sec.innerHTML = el.innerHTML;
+        el.replaceWith(sec);
+      } else {
+        el.classList.add("view");
+      }
+    });
+  }
+
+  function syncHeader(key) {
+    const info = meta[key];
+    if (!info) return;
+    const ey = document.querySelector(".eyebrow");
+    const pt = document.getElementById("panelTitle");
+    const ps = document.getElementById("panelSubtitle");
+    const bc = document.getElementById("breadcrumbCurrent");
+    if (ey) ey.textContent = "— " + info[0];
+    if (pt) pt.textContent = info[1];
+    if (ps) ps.textContent = info[2];
+    if (bc) bc.textContent = info[1];
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-view") === key);
+    });
+  }  function showDualLoginScreen() {
+    const ls = document.getElementById("loginScreen");
+    if (ls) {
+      ls.hidden = false;
+      ls.removeAttribute("hidden");
+      ls.style.setProperty("display", "flex", "important");
+    }
+    const shell = document.querySelector(".app-shell") || document.getElementById("appShell");
+    if (shell) {
+      shell.hidden = true;
+      shell.setAttribute("hidden", "");
+      shell.style.setProperty("display", "none", "important");
+    }
+    document.querySelectorAll(".login-role-buttons, .login-role-actions, [data-login-choices]").forEach((el) => {
+      el.hidden = false;
+      el.removeAttribute("hidden");
+      el.style.setProperty("display", "grid", "important");
+    });
+    if (typeof showLoginChoices === "function") {
+      try { showLoginChoices(); } catch (_) {}
+    }
+  }
+
+
+  function activate(key) {
+    ensureSections();
+    try {
+      const isLoggedOut = (window.name === "LOGGED_OUT") || (sessionStorage.getItem("skipAutoStaffLogin") === "1");
+      if (!isLoggedOut && typeof applyDemoSession === "function") {
+        applyDemoSession({ role: "staff", name: "Personel" });
+      }
+    } catch (_) {}
+    const ls = document.getElementById("loginScreen");
+    if (ls) { ls.hidden = true; ls.style.display = "none"; }
+    try {
+      if (key === "preference-results" && typeof renderPreferenceResults === "function") { try { renderPreferenceResults(); } catch (e) { console.error(e); } }
+      if (typeof showView === "function") {
+        showView(key);
+      }
+    } catch (_) {}
+    document.querySelectorAll("section.view[data-view-panel]").forEach((sec) => {
+      const match = sec.getAttribute("data-view-panel") === key;
+      sec.hidden = !match;
+      sec.style.display = match ? "block" : "none";
+    });
+    syncHeader(key);
+  }
+
+  window.addEventListener("load", function () {
+    if (window.name === "LOGGED_OUT" || sessionStorage.getItem("skipAutoStaffLogin") === "1") { showDualLoginScreen(); return; }
+    activate("preferences");
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-view") || "preferences";
+        activate(key);
+      });
+    });
+  });
+})();
+</script>
+<script id="cashOnlyBridge">
+(function () {
+  function getEmbeddedList() {
+    if (typeof owners !== "undefined" && Array.isArray(owners) && owners.length) return owners;
+    if (typeof EXCEL_EMBEDDED_OWNERS !== "undefined" && Array.isArray(EXCEL_EMBEDDED_OWNERS)) return EXCEL_EMBEDDED_OWNERS;
+    if (Array.isArray(window.EXCEL_EMBEDDED_OWNERS)) return window.EXCEL_EMBEDDED_OWNERS;
+    return [];
+  }
+
+  function renderFallbackCashOnly(summaryEl, listEl, reason) {
+    const list = getEmbeddedList();
+    const cashCandidates = list.filter((o) => {
+      const interests = Array.isArray(o.interests) && o.interests.length
+        ? o.interests
+        : [{ buildingCode: o.buildingCode || "", landArea: Number(o.landArea) || 0 }];
+      return interests.some((it) => {
+        const code = String(it.buildingCode || "").trim().toUpperCase();
+        const area = Number(it.landArea) || 0;
+        const gross = area * 0.67;
+        return gross < 33.5 && !code.startsWith("E");
+      });
+    });
+
+    summaryEl.innerHTML = '<div class="cash-only-metric"><span>Nakit adayı kayıt</span><strong>' + cashCandidates.length + '</strong></div>' +
+      '<div class="cash-only-metric"><span>Toplam hak sahibi</span><strong>' + list.length + '</strong></div>';
+
+    const rows = cashCandidates.slice(0, 50).map((o) => {
+      const name = [o.firstName, o.lastName].filter(Boolean).join(" ") || "Kayıt";
+      const code = o.buildingCode || (o.interests && o.interests[0] && o.interests[0].buildingCode) || "-";
+      const area = Number(o.landArea || (o.interests && o.interests[0] && o.interests[0].landArea) || 0);
+      return '<article class="cash-only-card"><strong>' + name + '</strong><span>' + code + ' · ' + area.toFixed(2) + ' m²</span></article>';
+    }).join("");
+
+    listEl.innerHTML = (rows || '<div class="cash-only-empty">33,5 m² altı nakit adayı bulunamadı.</div>') +
+      (reason ? '<p class="cash-only-note">Not: ' + reason + '</p>' : '');
+  }
+
+  function runBridge() {
+    const summaryEl = document.getElementById("cashOnlySummary");
+    const listEl = document.getElementById("cashOnlyList");
+    const manualEl = document.getElementById("manualHousingResults");
+    if (!summaryEl || !listEl) return;
+
+    let errMsg = "";
+    try {
+      if (typeof getSettlementEligibility === "function" && typeof renderCashOnlyPage === "function") {
+        const e = getSettlementEligibility();
+        window.__lastEligibility = e;
+        renderCashOnlyPage(e);
+      }
+    } catch (e) {
+      errMsg = String((e && e.message) || e);
+    }
+
+    if (!listEl.innerHTML.trim()) {
+      renderFallbackCashOnly(summaryEl, listEl, errMsg);
+    }
+
+    if (manualEl && !manualEl.innerHTML.trim()) {
+      try {
+        if (typeof renderManualHousingResults === "function") {
+          renderManualHousingResults();
+        }
+      } catch (e) {
+        manualEl.innerHTML = '<div class="manual-calculator-warning"><strong>Hesaplama uyarısı</strong><p>' + String((e && e.message) || e) + '</p></div>';
+      }
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-view="cash-only"], [data-view="manual-calculator"]') : null;
+    if (btn) setTimeout(runBridge, 80);
+  });
+  if (document.readyState === "complete") {
+    setTimeout(runBridge, 250);
+  } else {
+    window.addEventListener("load", function () { setTimeout(runBridge, 250); });
+  }
+})();
+</script>
+
+
+
+<script id="searchFixBridge">
+(function () {
+window.addEventListener("load", function () {
+const form = document.getElementById("ownerSearchForm");
+const input = document.getElementById("ownerSearchInput");
+const results = document.getElementById("ownerSearchResults");
+if (form && input && results) {
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    results.hidden = false;
+    results.style.display = "block";
+  }, true);
+}
+const calcForm = document.getElementById("manualHousingForm");
+if (calcForm) {
+  calcForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const out = document.getElementById("manualHousingResults");
+    if (out) { out.hidden = false; out.style.display = "block"; }
+    if (typeof renderManualHousingResults === "function") {
+      try { renderManualHousingResults(); } catch (e) { console.error(e); }
+    }
+  }, true);
+}
+});
+})();
+</script>
+</body>
+</html>
