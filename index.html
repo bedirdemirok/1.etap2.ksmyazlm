@@ -27,6 +27,9 @@
     .search-input { flex: 1; height: 42px; border: 1px solid #cfd8d3; border-radius: 8px; padding: 0 14px; font-size: 14px; }
     .btn-search { height: 42px; padding: 0 22px; border: 0; border-radius: 8px; background: #1f7a4c; color: #fff; font-weight: 600; cursor: pointer; }
   </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1f6f43">
+<link rel="apple-touch-icon" href="/assets/sivas-belediyesi-logo.png">
 </head>
 <body>
   <section class="login-screen" id="loginScreen" aria-label="Giriş ekranı">
@@ -356,6 +359,42 @@ if (calcForm) {
   }, true);
 }
 });
+})();
+</script>
+<script>
+(function () {
+  let deferredInstallPrompt = null;
+  const btn = document.getElementById("installAppBtn");
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+
+  if (btn && isStandalone) {
+    btn.style.display = "none";
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btn) btn.style.display = "inline-flex";
+  });
+
+  btn?.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      return;
+    }
+    if (isIos) {
+      alert("iPhone/iPad'de simge eklemek için Safari'de Paylaş (□↑) menüsünden 'Ana Ekrana Ekle' seçeneğini kullanın.");
+    } else {
+      alert("Tarayıcı menüsünden (⋮) 'Ana ekrana ekle' veya 'Uygulamayı yükle' seçeneğini kullanın.");
+    }
+  });
 })();
 </script>
 </body>
