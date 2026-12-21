@@ -32076,3 +32076,32 @@ document.addEventListener("submit", (ev) => {
     setTimeout(applyOwnerLockV5, 120);
   }
 }, true);
+
+// === OWNER_SESSION_DIRECT_SYNC_V6 ===
+function forceSessionRoleDom(role) {
+  if (!role) return;
+  document.body.dataset.sessionRole = role;
+  const isOwner = role === "owner";
+  const label = isOwner ? "Hak sahibi oturumu" : "Personel oturumu";
+  document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
+    el.textContent = label;
+  });
+  const inp = document.getElementById("ownerSearchInput");
+  const btn = document.getElementById("ownerSearchBtn");
+  if (inp) inp.readOnly = isOwner;
+  if (btn) btn.disabled = isOwner;
+}
+document.addEventListener("submit", (ev) => {
+  const f = ev.target;
+  if (!f || f.id !== "ownerLoginForm") return;
+  const tc = (f.elements && f.elements.username && f.elements.username.value || "").trim();
+  if (/^\d{11}$/.test(tc)) {
+    try { sessionStorage.setItem("esentepe-demo-session", JSON.stringify({ role: "owner", tc })); } catch (_) {}
+    setTimeout(() => forceSessionRoleDom("owner"), 60);
+  }
+}, true);
+document.addEventListener("focusin", (ev) => {
+  if (ev.target && ev.target.id === "ownerSearchInput" && document.body.dataset.sessionRole === "owner") {
+    ev.target.readOnly = true;
+  }
+}, true);
