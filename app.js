@@ -28088,8 +28088,8 @@ function showLoginChoices() {
   const panel = document.getElementById("loginFormPanel");
   const roleBox = document.getElementById("loginRoleActions") || document.getElementById("loginRoleButtons");
   const title = document.getElementById("loginPanelTitle");
-  if (oForm && oForm.reset) oForm.reset();
-  if (sForm && sForm.reset) sForm.reset();
+  if (oForm && oForm.reset) oForm?.reset();
+  if (sForm && sForm.reset) sForm?.reset();
   showLoginFeedback("owner", "");
   showLoginFeedback("staff", "");
   if (oForm) { oForm.hidden = true; oForm.style.display = "none"; }
@@ -28151,7 +28151,7 @@ function clearPreferenceSearchState() {
   preferenceGroupSelections = new Map();
   preferenceGroupPickerOpen = new Set();
   renderedPreferenceSubjects = new Map();
-  preferenceSearchForm.reset();
+  preferenceSearchForm?.reset();
   preferenceSearchResults?.replaceChildren();
   if (preferenceSearchResults) preferenceSearchResults.hidden = true;
   selectedPreferenceOwner?.replaceChildren();
@@ -30849,7 +30849,7 @@ function createParcelRow(parcel) {
 }
 
 function openOwnerForm(owner) {
-  ownerForm.reset();
+  ownerForm?.reset();
   holdingList?.replaceChildren();
   heirList?.replaceChildren();
   parcelList?.replaceChildren();
@@ -30879,7 +30879,7 @@ function openOwnerForm(owner) {
 
 function closeOwnerForm() {
   if (ownerFormPanel) ownerFormPanel.hidden = true;
-  ownerForm.reset();
+  ownerForm?.reset();
   holdingList?.replaceChildren();
   heirList?.replaceChildren();
   parcelList?.replaceChildren();
