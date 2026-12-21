@@ -28018,6 +28018,45 @@ let preferenceStorageReady = true;
 let projectGalleryDatabasePromise = null;
 let projectGalleryObjectUrls = [];
 
+
+// === ROLE_NAV_HARDENING_V1 ===
+function syncRoleShellUI(session) {
+  const isStaff = session?.role === "staff";
+  if (isStaff) document.body.dataset.staffLoggedIn = "1";
+  else delete document.body.dataset.staffLoggedIn;
+  document.body.dataset.sessionRole = session?.role || "guest";
+  if (typeof sidebarLabel !== "undefined" && sidebarLabel) {
+    sidebarLabel.textContent = isStaff ? "PERSONEL MENÜSÜ" : "HAK SAHİBİ MENÜSÜ";
+  }
+  if (typeof currentSessionLabel !== "undefined" && currentSessionLabel) {
+    currentSessionLabel.textContent = isStaff ? "Personel oturumu" : "Hak sahibi oturumu";
+  }
+  const navItems = Array.from(document.querySelectorAll(".nav-link, [data-view], [data-navigate]"));
+  const allowed = isStaff ? null : (typeof ownerAllowedViews !== "undefined" ? ownerAllowedViews : null);
+  navItems.forEach((el) => {
+    const key = el.dataset?.view || el.dataset?.navigate || el.getAttribute("data-view") || el.getAttribute("data-navigate");
+    if (!key) return;
+    const hidden = !isStaff && allowed && allowed.size > 0 ? !allowed.has(key) : false;
+    el.hidden = hidden;
+    el.style.display = hidden ? "none" : "";
+  });
+}
+document.addEventListener("click", (event) => {
+  if (!activeSession) return;
+  const trigger = event.target.closest("[data-view], [data-navigate]");
+  if (!trigger) return;
+  const viewKey = trigger.dataset?.view || trigger.dataset?.navigate || trigger.getAttribute("data-view") || trigger.getAttribute("data-navigate");
+  if (!viewKey) return;
+  if (activeSession.role === "owner" && typeof ownerAllowedViews !== "undefined" && ownerAllowedViews.size > 0 && !ownerAllowedViews.has(viewKey)) {
+    event.preventDefault();
+    if (typeof showView === "function") showView("overview");
+    return;
+  }
+  if (typeof showView === "function") {
+    event.preventDefault();
+    showView(viewKey);
+  }
+}, true);
 function showView(name) {
   const cleanName = String(name || "").replace(/^view-/, "").trim();
   const isStaff = activeSession?.role === "staff";
@@ -28194,6 +28233,7 @@ function applyDemoSession(session) {
   try { if (typeof updateProjectGalleryPermissions === "function") setTimeout(updateProjectGalleryPermissions, 0); } catch (_) {}
   try { if (session.role === "owner" && typeof clearPreferenceSearchState === "function") clearPreferenceSearchState(); } catch (_) {}
   activeSession = session;
+  try { syncRoleShellUI(session); } catch (_) {}
 
   const ls = document.getElementById("loginScreen") || (typeof loginGate !== "undefined" ? loginGate : null);
   if (ls) {
