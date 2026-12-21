@@ -32066,3 +32066,33 @@ document.addEventListener("input", (ev) => {
     applyOwnerCodexLock();
   }
 }, true);
+
+// === OWNER_BOTH_SEARCH_LOCK_V3 ===
+function lockAllOwnerInputsForSession() {
+  let sess = null;
+  try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
+  const isOwner = sess?.role === "owner";
+  if (!isOwner) return;
+  document.body.dataset.sessionRole = "owner";
+  document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
+    if (el.textContent !== "Hak sahibi oturumu") el.textContent = "Hak sahibi oturumu";
+  });
+  const pool = (typeof owners !== "undefined" && Array.isArray(owners) && owners.length)
+    ? owners : (Array.isArray(window.EXCEL_EMBEDDED_OWNERS) ? window.EXCEL_EMBEDDED_OWNERS : []);
+  const me = sess?.ownerId ? pool.find((o) => String(o.id) === String(sess.ownerId)) : null;
+  const tc = me ? String(me.identityNumber || "").replace(/\D/g, "") : "";
+  const inp = document.getElementById("ownerSearchInput");
+  const btn = document.getElementById("ownerSearchBtn");
+  if (inp) {
+    inp.readOnly = true;
+    inp.setAttribute("readonly", "readonly");
+    if (tc && inp.value !== tc) inp.value = tc;
+  }
+  if (btn) btn.disabled = true;
+}
+window.addEventListener("load", () => setTimeout(lockAllOwnerInputsForSession, 120));
+document.addEventListener("focusin", (ev) => {
+  if (ev.target && (ev.target.id === "ownerSearchInput" || ev.target.id === "codexOwnerSearchInput")) {
+    lockAllOwnerInputsForSession();
+  }
+}, true);
