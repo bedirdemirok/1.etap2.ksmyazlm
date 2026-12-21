@@ -39,7 +39,7 @@ const showStaffLoginButton = document.querySelector("#showStaffLogin");
 const showOwnerLoginButton = document.querySelector("#showOwnerLogin");
 const backToLoginChoicesButton = document.querySelector("#backToLoginChoices");
 const currentSessionLabel = document.querySelector("#currentSessionLabel");
-const logoutButton = document.querySelector("#logoutButton");
+const logoutButton = document.querySelector("#logoutBtn");
 const sidebarLabel = document.querySelector("#sidebarLabel");
 const overviewGreeting = document.querySelector("#overviewGreeting");
 
@@ -29877,7 +29877,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows??.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  rows?.querySelectorAll("tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
@@ -30395,7 +30395,7 @@ document.addEventListener("click", (ev) => {
     if (!isStaffSessionActive()) return;
     downloadStaffExcelTemplate();
   }
-  if (ev.target.closest("#logoutButton")) {
+  if (ev.target.closest("#logoutBtn")) {
     setTimeout(updateStaffExcelPanelVisibility, 50);
   }
 });
