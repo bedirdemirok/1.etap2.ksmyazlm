@@ -28019,9 +28019,10 @@ let projectGalleryDatabasePromise = null;
 let projectGalleryObjectUrls = [];
 
 function showView(name) {
-  if (!activeSession) return;
-  const allViews = Array.from(document?.querySelectorAll("section.view, [id^='view-']"));
-  const target = document.getElementById(`view-${name}`)
+  const cleanName = String(name || "").replace(/^view-/, "").trim();
+  if (!activeSession && !document.body.dataset.staffLoggedIn) return;
+  const allViews = Array.from(document?.querySelectorAll("section.view, [id^='view-']") || []);
+  const target = (cleanName && (document.getElementById(`view-${cleanName}`) || document.querySelector(`[data-view-panel='${cleanName}']`)))
     || allViews.find((v) => v.classList.contains("active"))
     || allViews[0]
     || null;
@@ -28029,34 +28030,35 @@ function showView(name) {
 
   allViews.forEach((item) => {
     const isMatch = item === target;
-    if (typeof item !== "undefined" && item && item.classList) item.classList.toggle("active", isMatch);
+    if (item?.classList) item.classList.toggle("active", isMatch);
     if (item) item.hidden = !isMatch;
-    item.style.display = isMatch ? "block" : "none";
+    if (item?.style) item.style.display = isMatch ? "" : "none";
   });
 
   if (typeof navButtons !== "undefined" && navButtons) {
     navButtons.forEach((button) => {
-      const active = button.dataset.view === name;
-      if (typeof button !== "undefined" && button && button.classList) button.classList.toggle("active", active);
-      if (active) button.setAttribute("aria-current", "page");
-      else button.removeAttribute("aria-current");
+      const active = button?.dataset?.view === cleanName;
+      if (button?.classList) button.classList.toggle("active", active);
+      if (button) {
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      }
     });
   }
   if (typeof breadcrumbCurrent !== "undefined" && breadcrumbCurrent && typeof viewNames !== "undefined") {
-    const resolvedKey = target.id && target.id.startsWith("view-") ? target.id.slice(5) : name;
-    if (typeof breadcrumbCurrent !== "undefined" && breadcrumbCurrent) breadcrumbCurrent.textContent = viewNames[resolvedKey] || viewNames[name] || "";
+    const resolvedKey = target.id && target.id.startsWith("view-") ? target.id.slice(5) : cleanName;
+    breadcrumbCurrent.textContent = viewNames[resolvedKey] || viewNames[cleanName] || "";
   }
   try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) {}
 
-  if (name === "owners") {
+  if (cleanName === "owners") {
     const heirsListingPanel = document.querySelector("#heirsListingPanel");
     if (heirsListingPanel) {
-      if (heirsListingPanel) heirsListingPanel.hidden = false;
+      heirsListingPanel.hidden = false;
       if (typeof renderHeirsListing === "function") renderHeirsListing();
     }
   }
 }
-
 function showLoginFeedback(role, message) {
   const feedback = role === "staff" ? staffLoginFeedback : ownerLoginFeedback;
   if (typeof feedback !== "undefined" && feedback) feedback.textContent = message;
