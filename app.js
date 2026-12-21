@@ -32021,6 +32021,29 @@ if (!window.__loginRoleButtonsFixBound) {
     }
   });
 })();
+
+// === LOGIN_REENTRY_GUARD_V1 ===
+let __syncRoleBusy = false;
+const __origSyncRoleShellUI = typeof syncRoleShellUI === "function" ? syncRoleShellUI : null;
+if (__origSyncRoleShellUI) {
+  syncRoleShellUI = function(session) {
+    if (__syncRoleBusy) return;
+    __syncRoleBusy = true;
+    try { return __origSyncRoleShellUI.call(this, session); }
+    finally { setTimeout(() => { __syncRoleBusy = false; }, 0); }
+  };
+}
+document.addEventListener("submit", (ev) => {
+  const form = ev.target;
+  if (!form || form.id !== "ownerLoginForm") return;
+  if (form.dataset.loginBusy === "1") {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    return;
+  }
+  form.dataset.loginBusy = "1";
+  setTimeout(() => { delete form.dataset.loginBusy; }, 1200);
+}, true);
 // === OWNER_LOCK_V5_NO_LOOP ===
 let __ownerLockRanOnce = false;
 function applyOwnerLockV5() {
