@@ -28151,7 +28151,7 @@ function clearPreferenceSearchState() {
   preferenceGroupSelections = new Map();
   preferenceGroupPickerOpen = new Set();
   renderedPreferenceSubjects = new Map();
-  if (preferenceSearchForm? && typeof preferenceSearchForm?.reset === "function") preferenceSearchForm?.reset();
+  preferenceSearchForm?.reset();
   preferenceSearchResults?.replaceChildren();
   if (preferenceSearchResults) preferenceSearchResults.hidden = true;
   selectedPreferenceOwner?.replaceChildren();
