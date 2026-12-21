@@ -32021,19 +32021,17 @@ if (!window.__loginRoleButtonsFixBound) {
     }
   });
 })();
-// === OWNER_LOCK_V4_SAFE ===
-let __ownerLockTimer = null;
-function syncOwnerLockOnce() {
+// === OWNER_LOCK_V5_NO_LOOP ===
+let __ownerLockRanOnce = false;
+function applyOwnerLockV5() {
   let sess = null;
   try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
   if (!sess || !sess.role) return;
   const isOwner = sess.role === "owner";
-  if (document.body.dataset.sessionRole !== sess.role) {
-    document.body.dataset.sessionRole = sess.role;
-  }
-  const targetText = isOwner ? "Hak sahibi oturumu" : "Personel oturumu";
+  document.body.dataset.sessionRole = sess.role;
+  const label = isOwner ? "Hak sahibi oturumu" : "Personel oturumu";
   document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
-    if (el.textContent !== targetText) el.textContent = targetText;
+    if (el.textContent !== label) el.textContent = label;
   });
   const input = document.getElementById("ownerSearchInput");
   const btn = document.getElementById("ownerSearchBtn");
@@ -32042,32 +32040,16 @@ function syncOwnerLockOnce() {
     if (btn) btn.disabled = false;
     return;
   }
-  const list = (typeof owners !== "undefined" && Array.isArray(owners) && owners.length)
-    ? owners : (Array.isArray(window.EXCEL_EMBEDDED_OWNERS) ? window.EXCEL_EMBEDDED_OWNERS : []);
-  const me = sess.ownerId ? list.find((o) => String(o.id) === String(sess.ownerId)) : null;
-  const val = me ? (me.identityNumber || [me.firstName, me.lastName].filter(Boolean).join(" ")) : "";
-  if (input) {
-    input.readOnly = true;
-    if (val && input.value !== val) input.value = val;
-  }
+  if (input) input.readOnly = true;
   if (btn) btn.disabled = true;
 }
-function scheduleOwnerLock() {
-  if (__ownerLockTimer) return;
-  __ownerLockTimer = setTimeout(() => {
-    __ownerLockTimer = null;
-    try { syncOwnerLockOnce(); } catch (_) {}
-  }, 80);
-}
+window.addEventListener("DOMContentLoaded", () => {
+  if (__ownerLockRanOnce) return;
+  __ownerLockRanOnce = true;
+  setTimeout(applyOwnerLockV5, 50);
+});
 document.addEventListener("submit", (ev) => {
-  if (ev.target && ev.target.id === "ownerSearchForm") {
-    let sess = null;
-    try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
-    if (sess && sess.role === "owner") {
-      ev.preventDefault();
-      scheduleOwnerLock();
-    }
+  if (ev.target && (ev.target.id === "ownerLoginForm" || ev.target.id === "ownerSearchForm")) {
+    setTimeout(applyOwnerLockV5, 120);
   }
 }, true);
-window.addEventListener("load", scheduleOwnerLock);
-window.addEventListener("hashchange", scheduleOwnerLock);
