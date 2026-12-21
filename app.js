@@ -28299,14 +28299,16 @@ ownerLoginForm?.addEventListener("submit", (event) => {
   const username = ownerLoginForm.elements.username.value.trim();
   const password = ownerLoginForm.elements.password.value.trim();
   const hashedPassword = hashPassword(password);
-  const matchingOwners = /^\d{11}$/.test(username) && hashedPassword === hashPassword("12345678901")
+  const byTc = /^\d{11}$/.test(username)
     ? owners.filter((owner) => String(owner.identityNumber || "").replace(/\D/g, "") === username)
     : [];
-  if (matchingOwners.length !== 1) {
+  const validOwnerPass = password === username || hashedPassword === hashPassword("12345678901");
+  if (!validOwnerPass || byTc.length === 0) {
     showLoginFeedback("owner", "Giriş bilgileri doğrulanamadı. Kullanıcı adı ve parola olarak kayıtlı 11 haneli TC numaranızı girin.");
     return;
   }
-  startDemoSession({ role: "owner", ownerId: matchingOwners[0].id });
+  const matchedOwner = byTc[0];
+  startDemoSession({ role: "owner", ownerId: matchedOwner.id });
 });
 
 staffLoginForm?.addEventListener("submit", (event) => {
