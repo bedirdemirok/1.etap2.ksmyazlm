@@ -28020,6 +28020,44 @@ let projectGalleryObjectUrls = [];
 
 
 // === ROLE_NAV_HARDENING_V1 ===
+
+// === OWNER_CODEX_LOCK_V1 ===
+function applyOwnerCodexLock(session) {
+  let sess = session;
+  if (!sess) {
+    try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
+  }
+  const role = sess?.role || "guest";
+  const isOwner = role === "owner";
+  document.body.dataset.sessionRole = role;
+  document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
+    el.textContent = isOwner ? "Hak sahibi oturumu" : (role === "staff" ? "Personel oturumu" : el.textContent);
+  });
+  const input = document.getElementById("codexOwnerSearchInput") || document.getElementById("ownerSearchInput");
+  if (!input) return;
+  if (!isOwner) {
+    input.readOnly = false;
+    input.removeAttribute("readonly");
+    return;
+  }
+  const pool = (typeof owners !== "undefined" && Array.isArray(owners) && owners.length)
+    ? owners : (Array.isArray(window.EXCEL_EMBEDDED_OWNERS) ? window.EXCEL_EMBEDDED_OWNERS : []);
+  const me = sess?.ownerId ? pool.find((o) => String(o.id) === String(sess.ownerId)) : null;
+  const tc = me ? String(me.identityNumber || "").replace(/\D/g, "") : "";
+  const lockVal = tc || (me ? [me.firstName, me.lastName].filter(Boolean).join(" ") : "");
+  input.readOnly = true;
+  input.setAttribute("readonly", "readonly");
+  if (lockVal && input.value !== lockVal) {
+    input.value = lockVal;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+window.addEventListener("load", () => setTimeout(() => applyOwnerCodexLock(), 100));
+document.addEventListener("click", (ev) => {
+  if (ev.target && ev.target.closest("#ownerLoginForm, .topbar-actions, [data-view]")) {
+    setTimeout(() => applyOwnerCodexLock(), 120);
+  }
+}, true);
 function syncRoleShellUI(session) {
   const isStaff = session?.role === "staff";
   if (isStaff) document.body.dataset.staffLoggedIn = "1";
