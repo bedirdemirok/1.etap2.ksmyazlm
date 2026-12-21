@@ -30873,7 +30873,7 @@ function openOwnerForm(owner) {
   else createParcelRow({});
   if (heirsSection) heirsSection.hidden = !deceasedInput.checked;
   if (ownerFormPanel) ownerFormPanel.hidden = false;
-  ownerFormPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  ownerFormPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
   ownerForm.elements.firstName.focus();
 }
 
@@ -30898,7 +30898,7 @@ document.querySelector("#toggleCalculationSettings")?.addEventListener("click", 
   const isOpen = calculationSettingsPanel.hidden;
   if (calculationSettingsPanel) calculationSettingsPanel.hidden = !isOpen;
   event.currentTarget.setAttribute("aria-expanded", String(isOpen));
-  if (isOpen) calculationSettingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (isOpen) calculationSettingsPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.querySelector("#cancelCalculationSettings")?.addEventListener("click", () => {
   if (calculationSettingsPanel) calculationSettingsPanel.hidden = true;
@@ -30973,7 +30973,7 @@ preferenceSearchResults?.addEventListener("click", (event) => {
     if (selectedPreferenceOwner) selectedPreferenceOwner.innerHTML = `<p class="search-result-message">Seçim yüklenirken hata oluştu: ${escapeHTML(err?.message || String(err))}</p>`;
   }
   if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
-  selectedPreferenceOwner.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedPreferenceOwner?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 selectedPreferenceOwner?.addEventListener("click", (event) => {
   const toggleGroupListButton = event.target.closest("[data-toggle-preference-group-list]");
@@ -31124,7 +31124,7 @@ propertySearchResults?.addEventListener("click", (event) => {
   if (ownerSearchResults) ownerSearchResults.hidden = true;
   if (propertySearchResults) propertySearchResults.hidden = true;
   renderSelectedProperty(selectedBuildingCode);
-  selectedPropertyDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedPropertyDetail?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 selectedOwnerDetail?.addEventListener("click", (event) => {
   if (event.target.closest(".clear-owner-selection")) clearSelectedOwner();
