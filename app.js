@@ -32021,69 +32021,22 @@ if (!window.__loginRoleButtonsFixBound) {
     }
   });
 })();
-// === OWNER_SESSION_DOM_LOCK_V2 ===
-function readActiveSessionSafe() {
-  if (typeof activeSession !== "undefined" && activeSession && activeSession.role) return activeSession;
-  try {
-    const raw = sessionStorage.getItem("esentepe-demo-session");
-    return raw ? JSON.parse(raw) : null;
-  } catch (_) { return null; }
-}
-function enforceOwnerDomLock() {
-  const sess = readActiveSessionSafe();
-  if (!sess || !sess.role) return;
-  const isStaff = sess.role === "staff";
-  document.body.dataset.sessionRole = sess.role;
-  if (isStaff) document.body.dataset.staffLoggedIn = "1";
-  else delete document.body.dataset.staffLoggedIn;
-  const label = isStaff ? "Personel oturumu" : "Hak sahibi oturumu";
-  document.querySelectorAll("#currentSessionLabel, .topbar-actions span, [data-session-label]").forEach((el) => {
-    el.textContent = label;
-  });
-  const list = (typeof owners !== "undefined" && Array.isArray(owners) && owners.length)
-    ? owners
-    : (Array.isArray(window.EXCEL_EMBEDDED_OWNERS) ? window.EXCEL_EMBEDDED_OWNERS : []);
-  const me = !isStaff && sess.ownerId ? list.find((o) => String(o.id) === String(sess.ownerId)) : null;
-  const input = document.getElementById("ownerSearchInput");
-  const btn = document.getElementById("ownerSearchBtn");
-  if (input) {
-    input.readOnly = !isStaff;
-    if (!isStaff && me) input.value = me.identityNumber || [me.firstName, me.lastName].filter(Boolean).join(" ");
-  }
-  if (btn) btn.disabled = !isStaff;
-  if (!isStaff && me) {
-    const tc = String(me.identityNumber || "").trim();
-    const full = [me.firstName, me.lastName].filter(Boolean).join(" ").trim().toLowerCase();
-    ["#ownerSearchResults", "#searchResultsArea"].forEach((sel) => {
-      const box = document.querySelector(sel);
-      if (!box) return;
-      box.querySelectorAll("button, a, tr, li, article, .search-result-item, .owner-result").forEach((item) => {
-        const txt = (item.textContent || "").toLowerCase();
-        if (!txt.trim()) return;
-        const keep = (tc && txt.includes(tc)) || (full && txt.includes(full));
-        if (!keep && item.closest("#ownerSearchResults, #searchResultsArea") === box) {
-          item.remove();
-        }
-      });
-    });
-  }
-}
-document.addEventListener("DOMContentLoaded", () => setTimeout(enforceOwnerDomLock, 0));
-window.addEventListener("load", () => setTimeout(enforceOwnerDomLock, 120));
-new MutationObserver(() => enforceOwnerDomLock()).observe(document.documentElement, { childList: true, subtree: true });
-
-// === OWNER_LOCK_V3 ===
-function applyOwnerLockV3() {
+// === OWNER_LOCK_V4_SAFE ===
+let __ownerLockTimer = null;
+function syncOwnerLockOnce() {
   let sess = null;
   try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
   if (!sess || !sess.role) return;
   const isOwner = sess.role === "owner";
-  document.body.dataset.sessionRole = sess.role;
-  const text = isOwner ? "Hak sahibi oturumu" : "Personel oturumu";
-  document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => { el.textContent = text; });
+  if (document.body.dataset.sessionRole !== sess.role) {
+    document.body.dataset.sessionRole = sess.role;
+  }
+  const targetText = isOwner ? "Hak sahibi oturumu" : "Personel oturumu";
+  document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
+    if (el.textContent !== targetText) el.textContent = targetText;
+  });
   const input = document.getElementById("ownerSearchInput");
   const btn = document.getElementById("ownerSearchBtn");
-  const form = document.getElementById("ownerSearchForm");
   if (!isOwner) {
     if (input) { input.readOnly = false; input.disabled = false; }
     if (btn) btn.disabled = false;
@@ -32095,14 +32048,26 @@ function applyOwnerLockV3() {
   const val = me ? (me.identityNumber || [me.firstName, me.lastName].filter(Boolean).join(" ")) : "";
   if (input) {
     input.readOnly = true;
-    input.setAttribute("readonly", "readonly");
     if (val && input.value !== val) input.value = val;
   }
   if (btn) btn.disabled = true;
-  if (form && !form.dataset.ownerLockBound) {
-    form.dataset.ownerLockBound = "1";
-    form.addEventListener("submit", (ev) => { ev.preventDefault(); applyOwnerLockV3(); }, true);
-  }
 }
-setInterval(applyOwnerLockV3, 400);
-window.addEventListener("load", () => setTimeout(applyOwnerLockV3, 150));
+function scheduleOwnerLock() {
+  if (__ownerLockTimer) return;
+  __ownerLockTimer = setTimeout(() => {
+    __ownerLockTimer = null;
+    try { syncOwnerLockOnce(); } catch (_) {}
+  }, 80);
+}
+document.addEventListener("submit", (ev) => {
+  if (ev.target && ev.target.id === "ownerSearchForm") {
+    let sess = null;
+    try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
+    if (sess && sess.role === "owner") {
+      ev.preventDefault();
+      scheduleOwnerLock();
+    }
+  }
+}, true);
+window.addEventListener("load", scheduleOwnerLock);
+window.addEventListener("hashchange", scheduleOwnerLock);
