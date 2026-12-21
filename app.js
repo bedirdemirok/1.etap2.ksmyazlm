@@ -31844,7 +31844,7 @@ if (!window.__loginRoleButtonsFixBound) {
   function extractOwnerRow(o) {
     const first = o?.holdings?.[0] || o?.properties?.[0] || o?.parcels?.[0] || {};
     return {
-      name: pickField(o, ["name", "fullName", "adSoyad", "ownerName", "hakSahibi", "AD SOYAD"]) || "İsimsiz Hak Sahibi",
+      name: pickField(o, ["name", "fullName", "adSoyad", "ownerName", "hakSahibi", "AD SOYAD"]) || (owner?.fullName || owner?.adSoyad || owner?.name || [owner?.firstName, owner?.lastName].filter(Boolean).join(" ") || "İsimsiz Hak Sahibi"),
       tc: pickField(o, ["tc", "tcNo", "tckn", "identityNo", "TC", "TC NO", "TC KİMLİK NO"]) || "-",
       ada: pickField(o, ["ada", "block", "ADA", "Ada No"]) || pickField(first, ["ada", "block", "ADA"]) || "-",
       parsel: pickField(o, ["parsel", "parcel", "PARSEL", "Parsel No"]) || pickField(first, ["parsel", "parcel", "PARSEL"]) || "-"
