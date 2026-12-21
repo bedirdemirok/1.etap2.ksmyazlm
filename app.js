@@ -32071,8 +32071,7 @@ document.addEventListener("input", (ev) => {
 function lockAllOwnerInputsForSession() {
   let sess = null;
   try { sess = JSON.parse(sessionStorage.getItem("esentepe-demo-session") || "null"); } catch (_) {}
-  const isOwner = sess?.role === "owner";
-  if (!isOwner) return;
+  if (sess?.role !== "owner") return;
   document.body.dataset.sessionRole = "owner";
   document.querySelectorAll(".topbar-actions span, #currentSessionLabel").forEach((el) => {
     if (el.textContent !== "Hak sahibi oturumu") el.textContent = "Hak sahibi oturumu";
@@ -32080,15 +32079,21 @@ function lockAllOwnerInputsForSession() {
   const pool = (typeof owners !== "undefined" && Array.isArray(owners) && owners.length)
     ? owners : (Array.isArray(window.EXCEL_EMBEDDED_OWNERS) ? window.EXCEL_EMBEDDED_OWNERS : []);
   const me = sess?.ownerId ? pool.find((o) => String(o.id) === String(sess.ownerId)) : null;
-  const tc = me ? String(me.identityNumber || "").replace(/\D/g, "") : "";
+  const tc = (me ? String(me.identityNumber || "").replace(/\D/g, "") : "") || String(sess?.tc || "").replace(/\D/g, "");
   const inp = document.getElementById("ownerSearchInput");
   const btn = document.getElementById("ownerSearchBtn");
   if (inp) {
     inp.readOnly = true;
     inp.setAttribute("readonly", "readonly");
-    if (tc && inp.value !== tc) inp.value = tc;
+    if (tc) inp.value = tc;
   }
   if (btn) btn.disabled = true;
+  const codexInp = document.getElementById("codexOwnerSearchInput");
+  if (codexInp) {
+    codexInp.readOnly = true;
+    codexInp.setAttribute("readonly", "readonly");
+    if (tc && !codexInp.value) codexInp.value = tc;
+  }
 }
 window.addEventListener("load", () => setTimeout(lockAllOwnerInputsForSession, 120));
 document.addEventListener("focusin", (ev) => {
