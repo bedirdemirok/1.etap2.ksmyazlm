@@ -28057,6 +28057,16 @@ document.addEventListener("click", (event) => {
     showView(viewKey);
   }
 }, true);
+
+// === OWNER_SEARCH_SCOPE_V1 ===
+document.addEventListener("input", (e) => {
+  if (e.target?.id !== "ownerSearchInput") return;
+  if (activeSession?.role === "owner") {
+    const me = Array.isArray(typeof owners !== "undefined" ? owners : null)
+      ? owners.find((o) => String(o.id) === String(activeSession.ownerId)) : null;
+    if (me) e.target.value = me.identityNumber || [me.firstName, me.lastName].filter(Boolean).join(" ");
+  }
+}, true);
 function showView(name) {
   const cleanName = String(name || "").replace(/^view-/, "").trim();
   const isStaff = activeSession?.role === "staff";
