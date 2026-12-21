@@ -28020,7 +28020,12 @@ let projectGalleryObjectUrls = [];
 
 function showView(name) {
   const cleanName = String(name || "").replace(/^view-/, "").trim();
-  const isStaff = Boolean(activeSession?.role === "staff" || document.body.dataset.staffLoggedIn === "1");
+  const isStaff = activeSession?.role === "staff";
+  if (isStaff) document.body.dataset.staffLoggedIn = "1";
+  else delete document.body.dataset.staffLoggedIn;
+  if (activeSession?.role === "owner" && typeof ownerAllowedViews !== "undefined" && ownerAllowedViews.size && !ownerAllowedViews.has(cleanName)) {
+    name = ownerAllowedViews.has("overview") ? "overview" : "manual-calculator";
+  }
   if (isStaff) document.body.dataset.staffLoggedIn = "1";
   if (!activeSession && !isStaff) return;
 
