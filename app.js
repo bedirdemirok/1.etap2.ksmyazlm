@@ -28022,7 +28022,7 @@ function showView(name) {
   if (!activeSession) return;
   const allViews = Array.from(document.querySelectorAll("section.view, [id^='view-']"));
   const target = document.getElementById(`view-${name}`)
-    || (activeSession.role === "owner" ? document.getElementById("view-documents") : null)
+    || allViews.find((v) => v.classList.contains("active"))
     || allViews[0]
     || null;
   if (!target) return;
@@ -28521,12 +28521,14 @@ projectGallery?.addEventListener("click", async (event) => {
   }
 });
 
-navButtons.forEach((button) => {
-  button.addEventListener("click", () => showView(button.dataset.view));
-});
-
-document.querySelectorAll("[data-navigate]").forEach((button) => {
-  button.addEventListener("click", () => showView(button.dataset.navigate));
+const seenNav = new Set();
+[...navButtons, ...document.querySelectorAll("[data-navigate]")].forEach((button) => {
+  if (seenNav.has(button)) return;
+  seenNav.add(button);
+  button.addEventListener("click", () => {
+    const nextView = button.dataset.view || button.dataset.navigate;
+    if (nextView) showView(nextView);
+  });
 });
 
 menuToggle?.addEventListener("click", () => {
