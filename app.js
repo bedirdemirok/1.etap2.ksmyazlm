@@ -29877,7 +29877,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows?.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  rows??.querySelectorAll("tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
