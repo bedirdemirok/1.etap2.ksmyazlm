@@ -28222,7 +28222,7 @@ function applyDemoSession(session) {
   });
 
   if (typeof sidebarLabel !== "undefined" && sidebarLabel) {
-    if (typeof sidebarLabel !== "undefined" && sidebarLabel) sidebarLabel.textContent = session.role === "staff" ? "PERSONEL MEN?S?" : "HAK SAH?B? MEN?S?";
+    if (typeof sidebarLabel !== "undefined" && sidebarLabel) sidebarLabel.textContent = session.role === "staff" ? "PERSONEL MENÜSÜ" : "HAK SAHİBİ MENÜSÜ";
   }
   if (typeof currentSessionLabel !== "undefined" && currentSessionLabel) {
     if (typeof currentSessionLabel !== "undefined" && currentSessionLabel) currentSessionLabel.textContent = session.role === "staff" ? "Personel oturumu" : "Hak sahibi oturumu";
@@ -28243,7 +28243,7 @@ function applyDemoSession(session) {
       if (typeof renderSelectedPreferenceOwner === "function") renderSelectedPreferenceOwner(owner);
     }
   } else if (typeof overviewGreeting !== "undefined" && overviewGreeting) {
-    if (typeof overviewGreeting !== "undefined" && overviewGreeting) overviewGreeting.textContent = "PERSONEL B?LG? PANEL?";
+    if (typeof overviewGreeting !== "undefined" && overviewGreeting) overviewGreeting.textContent = "PERSONEL BİLGİ PANELİ";
   }
 
   try { if (typeof syncTcAssignmentMenuAndView === "function") syncTcAssignmentMenuAndView(); } catch (_) {}
