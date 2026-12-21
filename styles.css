@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: light;
   --ink: #1d2b24;
   --muted: #77827a;
@@ -45,7 +45,7 @@ button { color: inherit; }
 .app-shell { position: relative; min-height: 100vh; isolation: isolate; }
 .app-shell::before { position: fixed; z-index: -1; inset: 0; background: linear-gradient(rgba(245,247,244,.85), rgba(245,247,244,.85)), url("assets/sivas-city-center.jpg") center / cover no-repeat; content: ""; pointer-events: none; }
 
-.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 5; display: flex; flex-direction: column; width: 246px; padding: 28px 18px 20px; overflow-y: auto; background: rgba(255,255,255,.92); background-image: linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)), url("assets/sivas-belediyesi-logo.png"); background-position: center, center; background-repeat: no-repeat, no-repeat; background-size: cover, 105px auto; border-right: 1px solid #edf0ec; }
+.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; width: 246px; padding: 28px 18px 20px; overflow-y: auto; background: rgba(255,255,255,.92); background-image: linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)), url("assets/sivas-belediyesi-logo.png"); background-position: center, center; background-repeat: no-repeat, no-repeat; background-size: cover, 105px auto; border-right: 1px solid #edf0ec; }
 .brand { display: flex; align-items: center; gap: 11px; margin: 0 8px 55px; text-decoration: none; color: var(--ink); }
 .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; color: #fff; background: var(--green); }
 .brand-mark svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -436,7 +436,7 @@ h1 { margin-bottom: 7px; font-family: var(--display); font-size: clamp(24px, 2.2
 .owner-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 11px; }
 .property-search-form { margin-top: 13px; padding-top: 13px; border-top: 1px solid #edf0ec; }
 .owner-search-results[hidden], .selected-owner-detail[hidden] { display: none; }
-.owner-search-results { margin-top: 12px; padding-top: 11px; border-top: 1px solid #edf0ec; }
+.owner-search-results { position: relative; z-index: 10; margin-top: 12px; padding-top: 11px; border-top: 1px solid #edf0ec; }
 .search-result-message { margin: 0 0 8px; color: #849087; font-size: 9px; line-height: 1.5; }
 .owner-search-result-list { display: grid; gap: 6px; max-height: 270px; overflow-y: auto; }
 .owner-search-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 11px; border: 1px solid #e8eee8; border-radius: 6px; background: #fbfcfb; text-align: left; cursor: pointer; }
