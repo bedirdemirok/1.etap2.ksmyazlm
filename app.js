@@ -1,4 +1,4 @@
-function safeBtoaUtf8(str) {
+﻿function safeBtoaUtf8(str) {
   const bytes = new TextEncoder().encode(String(str ?? ""));
   let bin = "";
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -28277,7 +28277,7 @@ ownerLoginForm?.addEventListener("submit", (event) => {
   const username = ownerLoginForm.elements.username.value.trim();
   const password = ownerLoginForm.elements.password.value.trim();
   const hashedPassword = hashPassword(password);
-  const matchingOwners = /^\d{11}$/.test(username) && hashedPassword === hashPassword("12345678901")
+  const matchingOwners = /^\d{11}$/.test(username)
     ? owners.filter((owner) => String(owner.identityNumber || "").replace(/\D/g, "") === username)
     : [];
   if (matchingOwners.length !== 1) {
@@ -29877,7 +29877,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  rows?.querySelectorAll("tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
@@ -31113,7 +31113,7 @@ ownerSearchResults?.addEventListener("click", (event) => {
   document.querySelectorAll("#entitlementRows tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
-  selectedOwnerDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedOwnerDetail?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 propertySearchResults?.addEventListener("click", (event) => {
   const resultButton = event.target.closest("[data-building-code]");
