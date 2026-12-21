@@ -28442,7 +28442,7 @@ function renderProjectGallery(images) {
     const emptyState = document.createElement("div");
     emptyState.className = "project-gallery-empty";
     if (typeof emptyState !== "undefined" && emptyState) emptyState.textContent = isStaffGalleryAllowed() ? "Henüz proje görseli eklenmedi. Görselleri yükle düğmesini kullanabilirsiniz." : "Henüz proje görseli eklenmedi.";
-    projectGallery.append(emptyState);
+    projectGallery?.append(emptyState);
     return;
   }
 
@@ -28468,9 +28468,9 @@ function renderProjectGallery(images) {
     removeButton.dataset.removeImage = image.id;
     removeButton.setAttribute("aria-label", `${image.name} görselini kaldır`);
     if (typeof removeButton !== "undefined" && removeButton) removeButton.textContent = "Kaldır";
-    if (isStaffGalleryAllowed()) footer.append(name, removeButton); else footer.append(name);
-    card.append(preview, footer);
-    projectGallery.append(card);
+    if (isStaffGalleryAllowed()) footer?.append(name, removeButton); else footer?.append(name);
+    card?.append(preview, footer);
+    projectGallery?.append(card);
   });
 }
 
@@ -30562,7 +30562,7 @@ if (!matches.length) {
   const empty = document.createElement("span");
   empty.style.fontSize = "13px";
   if (typeof empty !== "undefined" && empty) empty.textContent = "Eşleşen hak sahibi bulunamadı.";
-  resultsBox.append(empty);
+  resultsBox?.append(empty);
 } else {
   const directoryEligibility = typeof getSettlementEligibility === "function" ? getSettlementEligibility() : null;
   matches.forEach((m) => {
@@ -30577,7 +30577,7 @@ if (!matches.length) {
     const codeInfo = m.buildingCode ? ` · ${m.buildingCode}` : "";
     const nameSpan = document.createElement("span");
     if (typeof nameSpan !== "undefined" && nameSpan) nameSpan.textContent = `${m.firstName} ${m.lastName}${codeInfo}`;
-    btn.append(nameSpan);
+    btn?.append(nameSpan);
 
     const badgeSpan = document.createElement("span");
     const rowKeys = new Set(
@@ -30609,8 +30609,8 @@ if (!matches.length) {
       badgeSpan.style.color = "#14532d";
       if (typeof badgeSpan !== "undefined" && badgeSpan) badgeSpan.textContent = `Tercih yapıldı: ${typesText}`;
     }
-    btn.append(badgeSpan);
-    resultsBox.append(btn);
+    btn?.append(badgeSpan);
+    resultsBox?.append(btn);
   });
 }
 } else {
@@ -30659,7 +30659,7 @@ if (!selPrefs.length) {
   statusPill.style.color = "#14532d";
   if (typeof statusPill !== "undefined" && statusPill) statusPill.textContent = `Tercih yapıldı: ${typesText}`;
 }
-selectedText.append(titleNode, statusPill);
+selectedText?.append(titleNode, statusPill);
 } else {
 selectedDirectoryOwnerId = null;
 if (selectedBar) selectedBar.hidden = true;
@@ -30826,7 +30826,7 @@ function createHoldingRow(interest) {
     <label class="form-field"><span>İnşaat alanı (m², bilgi amaçlı)</span><input name="holdingConstructionArea" type="number" min="0" step="0.01" value="${escapeHTML(interest.constructionArea || "")}"></label>
     <label class="form-field"><span>Nakit uzlaşma bedeli (TL, Excel)</span><input name="holdingCashSettlementAmount" type="number" min="0" step="0.01" value="${escapeHTML(interest.cashSettlementAmount ?? "")}"></label>
     <button class="remove-holding-button" type="button" aria-label="Taşınmaz payını kaldır">×</button>`;
-  holdingList.append(row);
+  holdingList?.append(row);
 }
 
 function createHeirRow(heir) {
@@ -30837,7 +30837,7 @@ function createHeirRow(heir) {
     <label class="form-field"><span>TC kimlik numarası</span><input name="heirIdentityNumber" inputmode="numeric" pattern="[0-9]{11}" minlength="11" maxlength="11" required value="${escapeHTML(heir.identityNumber || "")}"></label>
     <label class="form-field"><span>Pay (m², isteğe bağlı)</span><input name="heirLandArea" type="number" min="0" step="0.01" value="${escapeHTML(heir.landArea || "")}"></label>
     <button class="remove-heir-button" type="button" aria-label="İntikal kişisini kaldır">×</button>`;
-  heirList.append(row);
+  heirList?.append(row);
 }
 
 function createParcelRow(parcel) {
@@ -30847,7 +30847,7 @@ function createParcelRow(parcel) {
     <label class="form-field"><span>Parsel</span><input name="parcelNumber" maxlength="30" value="${escapeHTML(parcel.parcel || "")}"></label>
     <label class="form-field"><span>Toplam ada alanı (m²)</span><input name="parcelTotalArea" type="number" min="0" step="0.01" value="${escapeHTML(parcel.totalArea || "")}"></label>
     <button class="remove-parcel-button" type="button" aria-label="Taşınmaz bilgisini kaldır">×</button>`;
-  parcelList.append(row);
+  parcelList?.append(row);
 }
 
 function openOwnerForm(owner) {
@@ -31517,7 +31517,7 @@ empty.style.cssText = "margin:0;font-size:12px;opacity:0.75;";
 empty.textContent = canManage
   ? `${planType} kat plani henuz eklenmedi. Yukle butonunu kullanabilirsiniz.`
   : `${planType} kat plani henuz eklenmedi.`;
-list.append(empty);
+list?.append(empty);
 return;
 }
 items.forEach((item) => {
@@ -31533,7 +31533,7 @@ img.style.cssText = "width:100%;height:110px;object-fit:cover;border-radius:6px;
 const title = document.createElement("span");
 if (typeof title !== "undefined" && title) title.textContent = item.name || `${planType} kat plani`;
 title.style.cssText = "font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
-card.append(img, title);
+card?.append(img, title);
 if (canManage) {
   const delBtn = document.createElement("button");
   delBtn.type = "button";
@@ -31541,9 +31541,9 @@ if (canManage) {
   if (typeof delBtn !== "undefined" && delBtn) delBtn.textContent = "Kaldir";
   delBtn.dataset.removeFloorPlan = item.id;
   delBtn.dataset.planType = planType;
-  card.append(delBtn);
+  card?.append(delBtn);
 }
-list.append(card);
+list?.append(card);
 });
 }
 
