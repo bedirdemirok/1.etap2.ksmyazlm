@@ -28020,12 +28020,32 @@ let projectGalleryObjectUrls = [];
 
 function showView(name) {
   const cleanName = String(name || "").replace(/^view-/, "").trim();
-  if (!activeSession && !document.body.dataset.staffLoggedIn) return;
+  const isStaff = Boolean(activeSession?.role === "staff" || document.body.dataset.staffLoggedIn === "1");
+  if (isStaff) document.body.dataset.staffLoggedIn = "1";
+  if (!activeSession && !isStaff) return;
+
+  const viewAliases = {
+    owners: ["view-owners", "ownersView", "ownersSection", "heirsListingPanel"],
+    settlement: ["view-settlement", "settlementView", "view-preference-results"],
+    preferences: ["view-preferences", "preferencesView", "view-preference-results"],
+    "cash-only": ["view-cash-only"],
+    "manual-calculator": ["view-manual-calculator"],
+    "preference-results": ["view-preference-results"]
+  };
+
   const allViews = Array.from(document?.querySelectorAll("section.view, [id^='view-']") || []);
-  const target = (cleanName && (document.getElementById(`view-${cleanName}`) || document.querySelector(`[data-view-panel='${cleanName}']`)))
-    || allViews.find((v) => v.classList.contains("active"))
-    || allViews[0]
-    || null;
+  const candidateIds = viewAliases[cleanName] || [`view-${cleanName}`];
+  let target = null;
+  for (const id of candidateIds) {
+    const el = document.getElementById(id);
+    if (el) { target = el; break; }
+  }
+  if (!target) {
+    target = document.querySelector(`[data-view-panel='${cleanName}']`)
+      || allViews.find((v) => v.classList.contains("active"))
+      || allViews[0]
+      || null;
+  }
   if (!target) return;
 
   allViews.forEach((item) => {
