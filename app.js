@@ -28074,7 +28074,7 @@ function showLoginForm(role) {
   if (panel) { panel.hidden = false; panel.style.display = ""; }
   if (oForm) { oForm.hidden = isStaff; oForm.style.display = isStaff ? "none" : ""; }
   if (sForm) { sForm.hidden = !isStaff; sForm.style.display = !isStaff ? "none" : ""; }
-  if (title) title.textContent = isStaff ? "Personel giri?i" : "Hak sahibi giri?i";
+  if (title) title.textContent = isStaff ? "Personel girişi" : "Hak sahibi girişi";
   showLoginFeedback("owner", "");
   showLoginFeedback("staff", "");
   const activeForm = isStaff ? sForm : oForm;
@@ -28096,7 +28096,7 @@ function showLoginChoices() {
   if (sForm) { sForm.hidden = true; sForm.style.display = "none"; }
   if (panel) { panel.hidden = true; panel.style.display = "none"; }
   if (roleBox) { roleBox.hidden = false; roleBox.style.display = ""; }
-  if (title) title.textContent = "Giri? t?r?n? se?in";
+  if (title) title.textContent = "Giriş türünü seçin";
 }
 
 function getOwnerParcelKeys(owner) {
