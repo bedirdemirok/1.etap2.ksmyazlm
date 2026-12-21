@@ -32059,3 +32059,10 @@ if (!window.__loginRoleButtonsFixBound) {
     }
   });
 })();
+
+// === OWNER_CODEX_SYNC_V2 ===_HOOKS
+document.addEventListener("input", (ev) => {
+  if (ev.target && ev.target.id === "codexOwnerSearchInput" && document.body.dataset.sessionRole === "owner") {
+    applyOwnerCodexLock();
+  }
+}, true);
