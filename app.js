@@ -21,8 +21,8 @@ function hashPassword(password) {
   return safeBtoaUtf8(String.fromCharCode.apply(null, new Uint16Array([hash % 65536, (hash >> 16) % 65536, hash % 65536])));
 }
 
-const navButtons = document.querySelectorAll(".nav-link");
-const views = document.querySelectorAll(".view");
+const navButtons = document?.querySelectorAll(".nav-link");
+const views = document?.querySelectorAll(".view");
 const breadcrumbCurrent = document.querySelector("#breadcrumbCurrent");
 const menuToggle = document.querySelector("#menuToggle");
 const sidebar = document.querySelector("#sidebar");
@@ -59,7 +59,7 @@ const ownerAllowedViews = new Set(["overview", "manual-calculator", "preferences
 const demoSessionStorageKey = "esentepe-demo-session";
 const demoPersonnelCredentials = {
   username: "bedir",
-  password: hashPassword("demrok")
+  password: hashPassword("demirok")
 };
 const ownersStorageKey = "esentepe-hak-sahipleri";
 const ownerFormPanel = document.querySelector("#ownerFormPanel");
@@ -28020,7 +28020,7 @@ let projectGalleryObjectUrls = [];
 
 function showView(name) {
   if (!activeSession) return;
-  const allViews = Array.from(document.querySelectorAll("section.view, [id^='view-']"));
+  const allViews = Array.from(document?.querySelectorAll("section.view, [id^='view-']"));
   const target = document.getElementById(`view-${name}`)
     || allViews.find((v) => v.classList.contains("active"))
     || allViews[0]
@@ -28175,7 +28175,7 @@ function applyDemoSession(session) {
     ls.style.display = "none";
   }
 
-  document.querySelectorAll("aside, nav, header, .sidebar, .app-sidebar, .topbar, .app-header, .shell, .app-shell, .layout, .main-content").forEach((el) => {
+  document?.querySelectorAll("aside, nav, header, .sidebar, .app-sidebar, .topbar, .app-header, .shell, .app-shell, .layout, .main-content").forEach((el) => {
     if (el.id === "loginScreen") return;
     if (el) el.hidden = false;
     el.removeAttribute("hidden");
@@ -28194,7 +28194,7 @@ function applyDemoSession(session) {
       button.style.display = button.hidden ? "none" : "";
     });
   }
-  document.querySelectorAll("[data-navigate]").forEach((button) => {
+  document?.querySelectorAll("[data-navigate]").forEach((button) => {
     if (button) button.hidden = allowedViews.size > 0 ? !allowedViews.has(button.dataset.navigate) : false;
     button.style.display = button.hidden ? "none" : "";
   });
@@ -28412,7 +28412,7 @@ function updateProjectGalleryPermissions() { if (typeof projectImageInput === "u
       ? "Konut ve çevre düzenlemesi görsellerini buradan ekleyebilirsiniz. Görseller bu tarayıcıda saklanır; bir sunucuya otomatik yüklenmez."
       : "Proje görselleri yalnızca yetkili personel tarafından yüklenebilir.";
   }
-  document.querySelectorAll(".project-image-remove").forEach((btn) => {
+  document?.querySelectorAll(".project-image-remove").forEach((btn) => {
     if (btn) btn.hidden = !canManage;
   });
 }
@@ -28428,7 +28428,7 @@ function _unused_updateProjectGalleryPermissions() {
       ? "Konut ve çevre düzenlemesi görsellerini buradan ekleyebilirsiniz. Görseller bu tarayıcıda saklanır; bir sunucuya otomatik yüklenmez."
       : "Proje görselleri yalnızca yetkili personel tarafından yüklenebilir.";
   }
-  document.querySelectorAll(".project-image-remove").forEach((btn) => {
+  document?.querySelectorAll(".project-image-remove").forEach((btn) => {
     if (btn) btn.hidden = !canManage;
   });
 }
@@ -28522,7 +28522,7 @@ projectGallery?.addEventListener("click", async (event) => {
 });
 
 const seenNav = new Set();
-[...navButtons, ...document.querySelectorAll("[data-navigate]")].forEach((button) => {
+[...navButtons, ...document?.querySelectorAll("[data-navigate]")].forEach((button) => {
   if (seenNav.has(button)) return;
   seenNav.add(button);
   button.addEventListener("click", () => {
@@ -29879,7 +29879,7 @@ function renderEntitlementResults() {
     </tr>`;
   }).join("");
 
-  rows.querySelectorAll("tr[data-owner-id]").forEach((row) => {
+  rows?.querySelectorAll("tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
   if (selectedOwnerId) {
@@ -30085,7 +30085,7 @@ function clearSelectedOwner() {
   selectedOwnerId = null;
   if (selectedOwnerDetail) selectedOwnerDetail.hidden = true;
   selectedOwnerDetail?.replaceChildren();
-  document.querySelectorAll(".selected-entitlement-row").forEach((row) => row.classList.remove("selected-entitlement-row"));
+  document?.querySelectorAll(".selected-entitlement-row").forEach((row) => row.classList.remove("selected-entitlement-row"));
 }
 
 function clearSelectedProperty() {
@@ -30875,7 +30875,7 @@ function openOwnerForm(owner) {
   else createParcelRow({});
   if (heirsSection) heirsSection.hidden = !deceasedInput.checked;
   if (ownerFormPanel) ownerFormPanel.hidden = false;
-  ownerFormPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  ownerFormPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
   ownerForm.elements.firstName.focus();
 }
 
@@ -30900,7 +30900,7 @@ document.querySelector("#toggleCalculationSettings")?.addEventListener("click", 
   const isOpen = calculationSettingsPanel.hidden;
   if (calculationSettingsPanel) calculationSettingsPanel.hidden = !isOpen;
   event.currentTarget.setAttribute("aria-expanded", String(isOpen));
-  if (isOpen) calculationSettingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (isOpen) calculationSettingsPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.querySelector("#cancelCalculationSettings")?.addEventListener("click", () => {
   if (calculationSettingsPanel) calculationSettingsPanel.hidden = true;
@@ -30975,7 +30975,7 @@ preferenceSearchResults?.addEventListener("click", (event) => {
     if (selectedPreferenceOwner) selectedPreferenceOwner.innerHTML = `<p class="search-result-message">Seçim yüklenirken hata oluştu: ${escapeHTML(err?.message || String(err))}</p>`;
   }
   if (selectedPreferenceOwner) selectedPreferenceOwner.hidden = false;
-  selectedPreferenceOwner.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedPreferenceOwner?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 selectedPreferenceOwner?.addEventListener("click", (event) => {
   const toggleGroupListButton = event.target.closest("[data-toggle-preference-group-list]");
@@ -31112,10 +31112,10 @@ ownerSearchResults?.addEventListener("click", (event) => {
   if (propertySearchResults) propertySearchResults.hidden = true;
   if (ownerSearchResults) ownerSearchResults.hidden = true;
   renderSelectedOwner(owner);
-  document.querySelectorAll("#entitlementRows tr[data-owner-id]").forEach((row) => {
+  document?.querySelectorAll("#entitlementRows tr[data-owner-id]").forEach((row) => {
     if (typeof row !== "undefined" && row && row.classList) row.classList.toggle("selected-entitlement-row", row.dataset.ownerId === selectedOwnerId);
   });
-  selectedOwnerDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedOwnerDetail?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 propertySearchResults?.addEventListener("click", (event) => {
   const resultButton = event.target.closest("[data-building-code]");
@@ -31126,7 +31126,7 @@ propertySearchResults?.addEventListener("click", (event) => {
   if (ownerSearchResults) ownerSearchResults.hidden = true;
   if (propertySearchResults) propertySearchResults.hidden = true;
   renderSelectedProperty(selectedBuildingCode);
-  selectedPropertyDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectedPropertyDetail?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 selectedOwnerDetail?.addEventListener("click", (event) => {
   if (event.target.closest(".clear-owner-selection")) clearSelectedOwner();
@@ -31178,9 +31178,9 @@ if (!deceasedInput.checked) {
 if (typeof noteEl !== "undefined" && noteEl) noteEl.textContent = "";
 return;
 }
-const holdingAreas = [...holdingList.querySelectorAll('[name="holdingLandArea"]')].map((el) => Number(el.value) || 0);
+const holdingAreas = [...holdingList?.querySelectorAll('[name="holdingLandArea"]')].map((el) => Number(el.value) || 0);
 const targetArea = roundedArea(holdingAreas.reduce((a, b) => a + b, 0));
-const heirAreas = [...heirList.querySelectorAll('[name="heirLandArea"]')].map((el) => Number(el.value) || 0);
+const heirAreas = [...heirList?.querySelectorAll('[name="heirLandArea"]')].map((el) => Number(el.value) || 0);
 const heirSum = roundedArea(heirAreas.reduce((a, b) => a + b, 0));
 const diff = roundedArea(heirSum - targetArea);
 const ok = Math.abs(diff) <= 0.02;
@@ -31228,13 +31228,13 @@ if (!storageReady) return;
 
 const formData = new FormData(ownerForm);
 const deceased = deceasedInput.checked;
-const parcels = [...parcelList.querySelectorAll(".parcel-row")].map((row) => ({
+const parcels = [...parcelList?.querySelectorAll(".parcel-row")].map((row) => ({
 ada: row.querySelector('[name="parcelAda"]').value.trim(),
 parcel: row.querySelector('[name="parcelNumber"]').value.trim(),
 totalArea: row.querySelector('[name="parcelTotalArea"]').value
 })).filter((parcel) => parcel.ada || parcel.parcel || parcel.totalArea);
 
-const interests = [...holdingList.querySelectorAll(".holding-row")].map((row) => ({
+const interests = [...holdingList?.querySelectorAll(".holding-row")].map((row) => ({
 buildingCode: row.querySelector('[name="holdingBuildingCode"]').value.trim(),
 landArea: row.querySelector('[name="holdingLandArea"]').value,
 participationNumber: normalizeParticipationNumber(row.querySelector('[name="holdingParticipationNumber"]').value),
@@ -31248,7 +31248,7 @@ const existingId = String(formData.get("ownerId") || "").trim();
 const previousOwner = existingId ? owners.find((item) => item.id === existingId) : null;
 
 if (deceased) {
-const rawHeirRows = [...heirList.querySelectorAll(".heir-row")];
+const rawHeirRows = [...heirList?.querySelectorAll(".heir-row")];
 if (!rawHeirRows.length) {
   showOwnerFeedback("Ölü seçeneği işaretlendiğinde en az bir mirasçı eklemelisiniz.", true);
   return;
@@ -31559,7 +31559,7 @@ try {
 }
 }
 
-document.querySelectorAll(".floor-plan-input").forEach((input) => {
+document?.querySelectorAll(".floor-plan-input").forEach((input) => {
 input.addEventListener("change", async () => {
 if (!isStaffGalleryAllowed()) { input.value = ""; return; }
 const planType = input.dataset.planType;
@@ -31610,13 +31610,13 @@ if (!window.__tcAssignmentNavClickBound) {
 
     if (typeof activeSession !== "undefined" && activeSession?.role === "owner") return;
 
-    document.querySelectorAll('[data-view]').forEach((item) => {
+    document?.querySelectorAll('[data-view]').forEach((item) => {
       const active = item === btn;
       if (typeof item !== "undefined" && item && item.classList) item.classList.toggle("active", active);
       item.setAttribute("aria-current", active ? "page" : "false");
     });
 
-    document.querySelectorAll('.view').forEach((viewEl) => {
+    document?.querySelectorAll('.view').forEach((viewEl) => {
       const isTarget = viewEl.id === "view-tc-assignment";
       if (viewEl) viewEl.hidden = !isTarget;
       if (typeof viewEl !== "undefined" && viewEl && viewEl.classList) viewEl.classList.toggle("active", isTarget);
@@ -31641,12 +31641,12 @@ function syncTcAssignmentMenuAndView(openNow = false) {
     tcBtn.style.display = isOwner ? "none" : "";
   }
   if (openNow && !isOwner && tcView) {
-    document.querySelectorAll('[data-view]').forEach((el) => {
+    document?.querySelectorAll('[data-view]').forEach((el) => {
       const active = el === tcBtn;
       if (typeof el !== "undefined" && el && el.classList) el.classList.toggle("active", active);
       el.setAttribute("aria-current", active ? "page" : "false");
     });
-    document.querySelectorAll('.view').forEach((v) => {
+    document?.querySelectorAll('.view').forEach((v) => {
       const target = v.id === "view-tc-assignment";
       if (v) v.hidden = !target;
       if (typeof v !== "undefined" && v && v.classList) v.classList.toggle("active", target);
@@ -31704,10 +31704,10 @@ const btn = e.target.closest('[data-view="tc-assignment"]');
 if (!btn) return;
 e.preventDefault();
 e.stopPropagation();
-document.querySelectorAll(".nav-link").forEach((el) => {
+document?.querySelectorAll(".nav-link").forEach((el) => {
   if (typeof el !== "undefined" && el && el.classList) el.classList.toggle("active", el === btn);
 });
-document.querySelectorAll(".view").forEach((v) => {
+document?.querySelectorAll(".view").forEach((v) => {
   const match = v.id === "view-tc-assignment";
   if (v) v.hidden = !match;
   if (typeof v !== "undefined" && v && v.classList) v.classList.toggle("active", match);
@@ -31925,7 +31925,7 @@ if (!window.__loginRoleButtonsFixBound) {
       if (focusInput) setTimeout(() => input.focus(), 30);
     }
 
-    host.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
+    host?.querySelectorAll("[data-owner-trigger='1']").forEach((card) => {
       card.addEventListener("click", () => {
         const ownerName = card.querySelector("div")?.textContent?.trim() || "";
         renderOwnerDirectory(ownerName, true, true);
